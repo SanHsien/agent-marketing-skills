@@ -228,3 +228,7 @@ agent-marketing-skills/
 本倉庫 fork 自 [`coreyhaines31/marketingskills`](https://github.com/coreyhaines31/marketingskills)，沿用 MIT License。產品 Skills、CLI 與整合指南為上游原作。完整標示見 [`LICENSE`](LICENSE) 與 [`NOTICE.md`](NOTICE.md)。
 
 本 fork 的維護變更記在 [`CHANGELOG.md`](CHANGELOG.md)；與上游的關係與差異見 [`FORK.md`](FORK.md)。
+
+---
+
+[![Support me on Ko-fi](https://ko-fi.com/img/githubbutton_sm.svg)](https://ko-fi.com/SanHsien)
