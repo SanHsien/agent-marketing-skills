@@ -1072,3 +1072,10 @@ commit 軸實查無新提交（`e85f3cb` 仍是上游 `main` 頭）。`#896` 在
 **重審條件**：同 2026-11-02 條目——`teardown.mjs` 內容雜湊再變動時重審；`reverse-engineer-marketing` 的已知風險清單不變。
 
 水位：commit `88c79f6` → `7c18794`，PR `929` → `953`，issue `924` → `954`。
+
+## 2026-12-09：CodeQL 告警 #164–#167 駁回
+
+- **#164（`teardown.mjs`，`false positive`）**：`.replace('%40','@')` 作用在 `encodeURIComponent(npm 套件名)`；只有 scope 開頭的 `@` 會變成 `%40`，npm 套件名只允許一個，取代第一個就是全部。結果只用於下載量 API 的 URL 路徑。
+- **#165（`scripts/check-hidden-content.mjs`，`won't fix`）**：本機開發期的掃描腳本，`stat` 與 `read` 之間沒有權限邊界或攻擊者，競態最多是漏掃或重複回報一個檔。
+- **#166、#167（`tools/clis/wistia.js`、`instantly.js`，`false positive`）**：CLI 把使用者指定的 `--srt-file`／`--file` 內容上傳到固定的廠商主機（`BASE_URL` 是常數）；檔案資料只進請求本文，不決定目的地。
+- 以上皆為上游檔，沒有改動，不新增分歧。
