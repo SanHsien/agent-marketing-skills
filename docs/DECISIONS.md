@@ -1,5 +1,48 @@
 # 維護決策
 
+## 2026-12-19：25 筆 monitored PR 結案，合併項轉交 commit 軸
+
+**來源與範圍**：依 commander 於 2026-12-19 以 `gh api repos/coreyhaines31/marketingskills/pulls/<n>` 查得的 `mk-now-full.tsv`（25 筆；欄位含 number、head_sha、state、merged、updated_at、title）。本輪只讀該本機快照，未重新連網；下表為該快照與 baseline 的逐筆比對，不宣稱即時查詢。來源檔 SHA-256：`71ecce49cefa0e2ccf2d9d33fbbc0f683709fedff29bc73d7c202cdf2cd68f73`。
+
+**裁決**：23 筆已由上游合併，改由 commit 軸審查採用；這次不重審 diff、不實作採用項，也不撤銷既有廠商導流拒收政策。#1024、#1061 上游關閉未合併，停止監看。25 筆均已裁決後從 monitored 移除；commit／PR／issue／branch 水位與原 reviewed_date 保持不變，commit 軸後續工作只列在 ROADMAP。
+
+```text
+monitored + TSV -> 逐筆裁決 -> 移除已結案監看
+                      |
+                      +-> 23 merged -> ROADMAP commit 軸審查
+                      +-> 2 closed  -> 停止監看
+```
+
+| PR | 舊 head → 新 head | 狀態變動 | 2026-12-19 裁決與理由 |
+| --- | --- | --- | --- |
+| [#989](https://github.com/coreyhaines31/marketingskills/pull/989) | `66eed43d50eae0b62148bd4a054350945be43313` → `66eed43d50eae0b62148bd4a054350945be43313` | open → closed（merged=true） | 已由上游合併，改由 commit 軸審查採用；合併不代表本 fork 已採用 |
+| [#1020](https://github.com/coreyhaines31/marketingskills/pull/1020) | `9c1d9baf01ae1217c7aee03b8c3b56a220cea8aa` → `9c1d9baf01ae1217c7aee03b8c3b56a220cea8aa` | open → closed（merged=true） | 已由上游合併，改由 commit 軸審查採用；合併不代表本 fork 已採用 |
+| [#1021](https://github.com/coreyhaines31/marketingskills/pull/1021) | `b774943a8c67cd7e8c006d48b4eeab6c77b4ca32` → `b774943a8c67cd7e8c006d48b4eeab6c77b4ca32` | open → closed（merged=true） | 已由上游合併，改由 commit 軸審查採用；合併不代表本 fork 已採用 |
+| [#1022](https://github.com/coreyhaines31/marketingskills/pull/1022) | `b603bdd26d8b9f84ec1bc7f627a4946b6fd15729` → `a2a452357fe5407eab6fb8914e727738d8f809c5` | open → closed（merged=true） | 已由上游合併，改由 commit 軸審查採用；合併不代表本 fork 已採用 |
+| [#1024](https://github.com/coreyhaines31/marketingskills/pull/1024) | `cbd6aea2dfc45d7452add4a003fe823ca8f96725` → `cbd6aea2dfc45d7452add4a003fe823ca8f96725` | open → closed（merged=false） | 上游關閉未合併，停止監看；本次不採用 |
+| [#1025](https://github.com/coreyhaines31/marketingskills/pull/1025) | `48273f27d931754c8ca3cfe50d3f6980de82b2c8` → `3b6a378c5d16c24bf1db9a11e4f40a7f48e52c84` | open → closed（merged=true） | 已由上游合併，改由 commit 軸審查採用；合併不代表本 fork 已採用 |
+| [#1026](https://github.com/coreyhaines31/marketingskills/pull/1026) | `68c87bd72a9e2d5210efb3dd0c0e9add0f62c4cc` → `45c03a87d02b187a1c322715ed007fd0b6992fd9` | open → closed（merged=true） | 已由上游合併，改由 commit 軸審查採用；合併不代表本 fork 已採用 |
+| [#1027](https://github.com/coreyhaines31/marketingskills/pull/1027) | `41f8b1fbb1e2d175c7c363fecd401a31cb5451d6` → `41f8b1fbb1e2d175c7c363fecd401a31cb5451d6` | open → closed（merged=true） | 已由上游合併，改由 commit 軸審查採用；合併不代表本 fork 已採用 |
+| [#1028](https://github.com/coreyhaines31/marketingskills/pull/1028) | `3ad6677a63e015ad9b1370c7334ab15e1f3985f0` → `3ad6677a63e015ad9b1370c7334ab15e1f3985f0` | open → closed（merged=true） | 已由上游合併，改由 commit 軸審查採用；合併不代表本 fork 已採用 |
+| [#1031](https://github.com/coreyhaines31/marketingskills/pull/1031) | `93e7979017e2155a360795051d5218dd52ea2071` → `93e7979017e2155a360795051d5218dd52ea2071` | open → closed（merged=true） | 已由上游合併，改由 commit 軸審查採用；合併不代表本 fork 已採用 |
+| [#1032](https://github.com/coreyhaines31/marketingskills/pull/1032) | `a67d503e6df19200fe97957a521f056e869f0142` → `a67d503e6df19200fe97957a521f056e869f0142` | open → closed（merged=true） | 已由上游合併，改由 commit 軸審查採用；合併不代表本 fork 已採用 |
+| [#1033](https://github.com/coreyhaines31/marketingskills/pull/1033) | `665eac9d435d944d3a2d8f103736fe29260b6f3d` → `665eac9d435d944d3a2d8f103736fe29260b6f3d` | open → closed（merged=true） | 已由上游合併，改由 commit 軸審查採用；合併不代表本 fork 已採用 |
+| [#1034](https://github.com/coreyhaines31/marketingskills/pull/1034) | `13a677706f5c7772401e8ee256965703b18cc519` → `7fe58d1999ea6a718aadeeecc90d052698aa4e64` | open → closed（merged=true） | 已由上游合併，改由 commit 軸審查採用；合併不代表本 fork 已採用 |
+| [#1035](https://github.com/coreyhaines31/marketingskills/pull/1035) | `0004b6d84a0775c706d57f91b25e0a94b8a1d20a` → `3bb37408a3d97f7ce1288faa5ab13725eeaf746a` | open → closed（merged=true） | 已由上游合併，改由 commit 軸審查採用；合併不代表本 fork 已採用 |
+| [#1036](https://github.com/coreyhaines31/marketingskills/pull/1036) | `73df942095a583cf007bbac4d4eb2e5f1b9484f3` → `73df942095a583cf007bbac4d4eb2e5f1b9484f3` | open → closed（merged=true） | 已由上游合併，改由 commit 軸審查採用；合併不代表本 fork 已採用 |
+| [#1037](https://github.com/coreyhaines31/marketingskills/pull/1037) | `db37632cbd9d8bb8ff49c24137bceb522d62c4e4` → `db37632cbd9d8bb8ff49c24137bceb522d62c4e4` | open → closed（merged=true） | 已由上游合併，改由 commit 軸審查採用；合併不代表本 fork 已採用 |
+| [#1038](https://github.com/coreyhaines31/marketingskills/pull/1038) | `83e3999f3a2a49d95a570289e1618d0e8834179d` → `83e3999f3a2a49d95a570289e1618d0e8834179d` | open → closed（merged=true） | 已由上游合併，改由 commit 軸審查採用；合併不代表本 fork 已採用 |
+| [#1039](https://github.com/coreyhaines31/marketingskills/pull/1039) | `030db9ad078a72967911f38bfc9fbb1b715d8540` → `030db9ad078a72967911f38bfc9fbb1b715d8540` | open → closed（merged=true） | 已由上游合併，改由 commit 軸審查採用；合併不代表本 fork 已採用 |
+| [#1040](https://github.com/coreyhaines31/marketingskills/pull/1040) | `52fe2dc77a3c9f72fea9378dc563d80b9a701aca` → `52fe2dc77a3c9f72fea9378dc563d80b9a701aca` | open → closed（merged=true） | 已由上游合併，改由 commit 軸審查採用；合併不代表本 fork 已採用 |
+| [#1043](https://github.com/coreyhaines31/marketingskills/pull/1043) | `a1c701c4bdf36bb287f8900bd693d4eaea634620` → `6129739fca3a085d9468d02af31d04534dd8eb66` | open → closed（merged=true） | 已由上游合併，改由 commit 軸審查採用；合併不代表本 fork 已採用 |
+| [#1044](https://github.com/coreyhaines31/marketingskills/pull/1044) | `687398dbd36c7369633979be5c433ccbc5b988d2` → `72cf19899aa23e5f2c34f97897fa0cca3f5c8ffe` | open → closed（merged=true） | 已由上游合併，改由 commit 軸審查採用；合併不代表本 fork 已採用 |
+| [#1058](https://github.com/coreyhaines31/marketingskills/pull/1058) | `40be89030f0138b98d2faa4a32a60e0c96e3cdb9` → `85c6ae11f9972a3c082b52729f5452dfd751076d` | open → closed（merged=true） | 已由上游合併，改由 commit 軸審查採用；合併不代表本 fork 已採用 |
+| [#1059](https://github.com/coreyhaines31/marketingskills/pull/1059) | `6253638ee491dd61a368aca9a2dcc9dedbddbadd` → `9080e7e48871f56cae0f2ef656d8eff7cde9d232` | open → closed（merged=true） | 已由上游合併，改由 commit 軸審查採用；合併不代表本 fork 已採用 |
+| [#1060](https://github.com/coreyhaines31/marketingskills/pull/1060) | `497ac0c19160465d242f0e1cec27778eded46989` → `497ac0c19160465d242f0e1cec27778eded46989` | open → closed（merged=true） | 已由上游合併，改由 commit 軸審查採用；合併不代表本 fork 已採用 |
+| [#1061](https://github.com/coreyhaines31/marketingskills/pull/1061) | `b19e1fc04d65e89d00a7f82a591eba814b82efa5` → `b19e1fc04d65e89d00a7f82a591eba814b82efa5` | open → closed（merged=false） | 上游關閉未合併，停止監看；本次不採用 |
+
+**驗證限制**：依任務信不再連網；`python tools/check_upstream_updates.py --strict` 的網路部分為「沙箱無法驗證」，未執行，未修改工具繞過。離線測試結果由本次交付回報記錄。
+
 ## 2026-11-25：續審 236 commits、63 PR、40 issues、59 branches
 
 **審查上限**：[main `8fd2fca`](https://github.com/coreyhaines31/marketingskills/commit/8fd2fcade2fd6629026e9dfe6d133b55b36968b9)，起始本地 HEAD `5837ec006fa3b5041a606fa08a29b68c55fb5d9b`。從 2026-11-24 原盤點續做，未把前次「取回內容」當成已審。以獨立、位於本工作樹忽略目錄的 git object cache 執行原檢查器，避免 fetch 修改共用 clone 的 refs；檢查器 exit 0 代表盤點成功，仍有待決策項目。PR／issue 狀態重新查過；#1022 的 head 已變為 `b603bdd26d8b9f84ec1bc7f627a4946b6fd15729`，已重取其 6 檔 diff，其餘 62 PR 的 head／state、40 issue 的 state 不變。commit 讀主旨、檔案與累積差異，merge 另看 first-parent 差異；PR 依當下 head 的逐檔 patch 判讀，63 份均無缺 patch。

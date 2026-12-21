@@ -14,7 +14,7 @@
 | 項目 | 為什麼 | 驗收方式 | 建議執行者 | 證據 |
 | --- | --- | --- | --- | --- |
 | 依逐項條件接續產品 skill 與工具表同步 | 2026-11-25 已審但未採的 P/F/V 項目，含 #961 的安裝誤判、#1017 的 #948 修正與 #1049 的工具說明；產品仍是原版，不是上游 closed 就算本線已修 | 以目前 fork 的舊內容重現各情境失敗；核對當日官方事實、REGISTRY 連結與夥伴略過政策；套用後重審變動 skill 的精準 finding／partial 雜湊，完整 Windows gate exit 0 才更新產品版本 | Codex | `docs/DECISIONS.md` 2026-11-25 的 P/F/V 與逐項清冊 |
-| 上游未合併修正的增量追蹤 | 已審 open PR 的 head／state 改變或合併，尤其 #1031 金額解析、#1032 exa false flags；不因 PR 水位已到 #1061 就漏看 | 檢查器以 monitored 回報變動；只重看變動 diff，採用前跑該項無網路前後測試，不重複審查整批 236 commits | Codex | `tools/upstream_baseline.json` 的 monitored；`docs/DECISIONS.md` 同日條目 |
+| commit 軸推進到含 23 筆已合併 monitored PR 的上游 main | 2026-12-19 快照確認 #989、#1020、#1021、#1022、#1025、#1026、#1027、#1028、#1031、#1032、#1033、#1034、#1035、#1036、#1037、#1038、#1039、#1040、#1043、#1044、#1058、#1059、#1060 已合併，含 #1031 金額解析、#1032 exa false flags；這次只結案監看，尚未採用 | 依既有 commit 軸流程，從 `8fd2fcade2fd6629026e9dfe6d133b55b36968b9` 增量審查至涵蓋這些合併的 main，逐檔分類並保留 fork 文件、Windows gate 與夥伴略過政策；每個擬採用項先以 fork 舊內容跑無網路失敗測試，再套用並通過同一測試（CLI mock 網路；產品內容用離線契約），尤其驗證 #1031 誤解析金額與 #1032 false flags；完整 Windows gate exit 0 後才推進 commit 水位 | Codex | `docs/DECISIONS.md` 2026-12-19 逐筆裁決；baseline commit 水位未變 |
 
 ## 中期：等條件成立再做
 
