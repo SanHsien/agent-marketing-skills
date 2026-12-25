@@ -2,7 +2,7 @@
 name: image
 description: "When the user wants to create, generate, edit, or optimize marketing images, or asks which approach to take (generate, design, or photograph): blog heroes, social graphics, product mockups, banners, OG images. For ad images, see ad-creative. For video, see video."
 metadata:
-  version: 2.0.6
+  version: 2.1.0
 ---
 
 # Image
@@ -42,7 +42,8 @@ Pick the right tool for the job:
 | **AI Generation** | Original images from text prompts | Gemini/Nano Banana, Flux, Ideogram | Blog heroes, social graphics, lifestyle scenes |
 | **AI Editing** | Modify existing images | Gemini, FLUX.2 [flex] | Background removal, style changes, variations |
 | **Design Tools** | Templated, brand-consistent assets | Canva, Figma | Profile banners, social templates, presentations |
-| **Screenshot + Overlay** | Product UI showcases | Browser screenshot + code overlay | Product mockups, feature announcements |
+| **Screenshot + Overlay** | Product UI showcases | Browser screenshot + code overlay | Product mockups, feature announcements (first choice) |
+| **Code-Built Product UI** | Simplified product screens built in HTML/CSS or your real components, then screenshotted | Browser, Playwright, your component library | No usable screenshot yet, idealized demo data, OG images, UI that is still changing |
 | **Stock Photography** | Generic business/lifestyle scenes | Unsplash, Pexels | When speed matters more than uniqueness |
 
 ---
@@ -70,6 +71,10 @@ Generate original images from text prompts. The fastest way to create unique mar
 ```
 Need text/headlines in the image?
 ├── Yes → Ideogram 3.0 (best), Gemini (good), GPT Image / ChatGPT Images (decent)
+└── No ↓
+
+Making Chinese social formats (multi-page Xiaohongshu/RedNote posts, WeChat article covers)?
+├── Yes → options include Canva (Chinese templates), generate-then-overlay, CardCrafter (Chinese platform formats, API/MCP); check Chinese glyphs by eye, since FLUX and Ideogram failed CJK text in third-party tests. For platform rules and search, see the social skill's chinese-platforms reference
 └── No ↓
 
 Need product/brand consistency across many images?
@@ -142,7 +147,7 @@ Best for teams with design systems or pixel-perfect needs.
 | Need 20 size variants of one design | Yes (Canva Magic Resize) | No |
 | Unique hero image for a blog post | No | Yes |
 | Recurring social media template | Yes | No |
-| Product mockup with real UI | No (use screenshots) | No (hallucinated UI) |
+| Product mockup with real UI | No (use screenshots, or code-built UI) | No (hallucinated UI) |
 | Abstract/creative visual | No | Yes |
 
 ---
@@ -185,7 +190,7 @@ Platform-specific images for organic posts.
 
 ### Product Mockups & Screenshots
 
-Showcase your product UI in context. AI models hallucinate UI — don't use them for this.
+Showcase your product UI in context. AI models hallucinate UI — don't use them for this. Real screenshots come first; code-built UI is the alternative.
 
 1. **Capture real screenshots** of your product at 2x resolution
 2. **Frame in device mockups** — use browser frame, laptop, or phone templates
@@ -193,6 +198,15 @@ Showcase your product UI in context. AI models hallucinate UI — don't use them
 4. **Annotate with code** — Hyperframes or HTML/CSS for programmatic overlays
 
 **Tools:** Browser DevTools (screenshot), Shottr (Mac), CleanShot X, or `screencapture` CLI.
+
+**When a real screenshot won't work, build the UI in code.** If the feature isn't shipped, the real data is private or messy, or you need idealized demo data, build a simplified product screen in HTML/CSS (or render your real components with demo data) and screenshot it at 2x with a headless browser.
+
+- **Restraint:** 3–7 real text strings that tell the story; gray placeholder bars for everything else. Crop to the part of the screen where the story happens.
+- **Poster-frame test:** the still must tell the story on its own, with no caption.
+- **Avoid five failures:** too much detail, a wireframe look, a boxed-in frame, flat lighting with no depth, and bland copy.
+- **Stay honest:** it's a marketing illustration of the product, not a claim it looks exactly like this. Use your real colors, type, and components, and don't show features you don't have.
+
+The video equivalent is [code-rendered product films](../video/references/code-rendered-product-films.md). For a ready-made kit, [Stageshow](https://github.com/benjitaylor/skills/tree/main/stageshow) is an optional third-party install.
 
 ### Profile & Listing Banners
 
@@ -307,7 +321,7 @@ Generate OG images programmatically for pages with dynamic content (blog posts, 
 
 ## Common Mistakes
 
-1. **Using AI for product UI screenshots** — models hallucinate interfaces; capture real screenshots
+1. **Using AI for product UI screenshots** — models hallucinate interfaces; capture real screenshots, or build the UI in code and screenshot it
 2. **Skipping image optimization** — unoptimized images are a common cause of slow pages, and the hero image is often the LCP element
 3. **No OG image** — shared links look broken without a preview image
 4. **Wrong aspect ratio** — always check platform specs before generating

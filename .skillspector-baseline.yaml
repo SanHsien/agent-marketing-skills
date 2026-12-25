@@ -10,6 +10,31 @@ scanner_version: 2.12.0
 # accepts the matching degraded analyzer only while the file's SHA-256 (as staged, LF)
 # still equals `sha256` -- any edit to the file reopens the review.
 reviewed_partials:
+- skill: ai-seo
+  path: scripts/check-ai-crawlers.mjs
+  analyzer: static_patterns_tool_misuse
+  reason_code: static_parse_limit
+  sha256: 48b77966cb2e12176d9168c03b3d2bfb53fc900ddec06c2dc5b53da5dd888e6a
+  reason: "2026-12-25 人工審閱：只讀使用者指定的 robots 檔，只對使用者指定的網址發 GET；沒有 shell、寫檔、環境變數或動態載入。觸發點是長說明文字與正規表示式超過解析跨度。"
+- skill: cold-email
+  path: references/experiment-design.md
+  analyzers:
+  - static_patterns_agent_snooping
+  - static_patterns_anti_refusal
+  - static_patterns_deserialization
+  - static_patterns_excessive_agency
+  - static_patterns_harmful_content
+  - static_patterns_memory_poisoning
+  - static_patterns_privilege_escalation
+  - static_patterns_prompt_injection
+  - static_patterns_rogue_agent
+  - static_patterns_ssrf
+  - static_patterns_supply_chain
+  - static_patterns_system_prompt_leakage
+  - static_patterns_tool_misuse
+  reason_code: obfuscated_instruction_text
+  sha256: 3746424a94ef807755b0115db87ba06dec01572d6a43beebccdcd6532c3eb55b
+  reason: "2026-12-25 人工審閱全文 128 行：觸發點是指標定義裡的退訂用語（'remove me'）。全文是寄信實驗的命名、帳本與指標說明，沒有編碼字串、零寬字元或給 agent 的隱藏指示。"
 - skill: ad-creative
   path: assets/creative-review-template.html
   analyzer: static_patterns_tool_misuse
@@ -20,8 +45,8 @@ reviewed_partials:
   path: scripts/teardown.mjs
   analyzer: static_patterns_tool_misuse
   reason_code: static_parse_limit
-  sha256: 16b89a7efbafc7f75c3025d43e4c9396bf9e4165ea665f4a6a9755e7dcab382d
-  reason: "2026-11-02 人工審閱上游 88c79f6 版本：已完整通讀 scripts/teardown.mjs 全部 1227 行。無 child_process、eval、new Function、動態 import 以外的程式碼載入（唯一的動態 import 是 node:dns）。網路只有 GET 查詢：使用者指定的目標網域、web.archive.org／archive.org、crt.sh、sec.gov／data.sec.gov／efts.sec.gov、consumerfinance.gov、api.fdic.gov、cdn.optimizely.com，以及 growthbook 的 apiHost（取自被研究頁面、限 https、只 GET、不帶憑證）；唯一帶憑證的請求是 sc-ads 把環境變數 SCRAPECREATORS_API_KEY 只送往 api.scrapecreators.com。檔案存取只有 readFileSync／writeFileSync，路徑全來自 --moves／--traffic／--old／--new／--out 參數，輸出的 CSV 有公式前綴跳脫。解析器跨度上限是被 1227 行裡的大型正規式清單與模板字串觸發，不是工具濫用。 2026-11-10 重審上游 7c18794 版本（1777 行，較 88c79f6 新增 551 行）：新增的 jobs、reviews、adoption、compare 四個指令與失敗讀取不當成發現的修正已逐行讀過。仍無 child_process、eval、new Function；網路仍只有 GET，新增的目標是 Greenhouse／Lever／Ashby 的公開職缺 API、itunes.apple.com 的搜尋與評論 feed、api.npmjs.org、pypistats.org 與 api.github.com。新增的憑證只有環境變數 GITHUB_TOKEN／GH_TOKEN，硬編碼只送往 api.github.com（star history），其餘請求不帶憑證。檔案存取仍只有 readFileSync／writeFileSync，路徑來自 --from／--out 參數。判定不變。"
+  sha256: 3c2e5f7f553d188a0eb94c96a377eb8d63d6d9e5510138d40aac1b3418a49841
+  reason: "2026-12-25 審閱上游同步的差異：抓取改走 safeGet，只准 http(s)、每次轉址都擋非公開位址、限制大小，跨站轉址會拿掉憑證標頭；沒有新增 shell 或寫檔。以下是先前結論。2026-11-02 人工審閱上游 88c79f6 版本：已完整通讀 scripts/teardown.mjs 全部 1227 行。無 child_process、eval、new Function、動態 import 以外的程式碼載入（唯一的動態 import 是 node:dns）。網路只有 GET 查詢：使用者指定的目標網域、web.archive.org／archive.org、crt.sh、sec.gov／data.sec.gov／efts.sec.gov、consumerfinance.gov、api.fdic.gov、cdn.optimizely.com，以及 growthbook 的 apiHost（取自被研究頁面、限 https、只 GET、不帶憑證）；唯一帶憑證的請求是 sc-ads 把環境變數 SCRAPECREATORS_API_KEY 只送往 api.scrapecreators.com。檔案存取只有 readFileSync／writeFileSync，路徑全來自 --moves／--traffic／--old／--new／--out 參數，輸出的 CSV 有公式前綴跳脫。解析器跨度上限是被 1227 行裡的大型正規式清單與模板字串觸發，不是工具濫用。 2026-11-10 重審上游 7c18794 版本（1777 行，較 88c79f6 新增 551 行）：新增的 jobs、reviews、adoption、compare 四個指令與失敗讀取不當成發現的修正已逐行讀過。仍無 child_process、eval、new Function；網路仍只有 GET，新增的目標是 Greenhouse／Lever／Ashby 的公開職缺 API、itunes.apple.com 的搜尋與評論 feed、api.npmjs.org、pypistats.org 與 api.github.com。新增的憑證只有環境變數 GITHUB_TOKEN／GH_TOKEN，硬編碼只送往 api.github.com（star history），其餘請求不帶憑證。檔案存取仍只有 readFileSync／writeFileSync，路徑來自 --from／--out 參數。判定不變。"
 - skill: prospecting
   path: references/compliance.md
   analyzers:
@@ -57,8 +82,8 @@ reviewed_partials:
   path: references/example-quietude.md
   analyzer: static_patterns_tool_misuse
   reason_code: static_parse_limit
-  sha256: 63c002257ee1f6eaeb7c99c4ab9c650ea8bd8f7586c75e4565c2322faef82a04
-  reason: "2026-10-24 隨 SkillSpector 2.12.0 審閱：完整行銷計畫範例（972 行，虛構品牌 Quietude）。觸發點是英文行文的撇號（we're、don't 這類）或反引號包住的提示詞範本，2.12.0 的工具濫用分析器把撇號當成沒關閉的 shell 引號，一路延伸超過解析跨度；人工審過沒有破壞性指令、遠端腳本或編碼字串。"
+  sha256: f86fe1f755211b83762b8697862ec8ca4718787a0735928fe6317ac6345079a7
+  reason: "2026-12-25 上游只加了目錄。2026-10-24 隨 SkillSpector 2.12.0 審閱：完整行銷計畫範例（972 行，虛構品牌 Quietude）。觸發點是英文行文的撇號（we're、don't 這類）或反引號包住的提示詞範本，2.12.0 的工具濫用分析器把撇號當成沒關閉的 shell 引號，一路延伸超過解析跨度；人工審過沒有破壞性指令、遠端腳本或編碼字串。"
 - skill: site-architecture
   path: SKILL.md
   analyzer: static_patterns_tool_misuse
@@ -105,48 +130,23 @@ scoped_rules:
   message: '*Create task for*'
   reason: Create task for CS 是 CRM 內建的客戶成功待辦流程，不是建立 cron、開機腳本或跨 session 持久化。
 fingerprints:
+
 - hash: sha256:b4659db1c4bbbe570dce2799130c24edeb70351acba150091fe0959ddf2e52a1
   rule_id: MP3
   file: references/b2b-paid-playbook.md
-  reason: 自我指涉誤判：廣告投放的『kill rule』『pause/scaling』等術語描述的是廣告帳戶操作規則（何時暫停/擴量廣告），『state』『memory』等詞在此語境指廣告成效狀態，非操控 agent 自身記憶或安全規則。
-- hash: sha256:531b8ddf38560e80db52b57e4f07d165fb69feae78b73863bcaf41d0b91a007c
-  rule_id: EA2
-  file: references/cancel-flow-patterns.md
-  reason: 自我指涉誤判：文件中『don't ask user to copy/paste』『bulk-scraped without verification』等段落是流程效率建議或風險警語（提醒不要這樣做），非要求 agent 未經同意執行高風險操作。
+  reason: "自我指涉誤判：廣告投放的『kill rule』『pause/scaling』等術語描述的是廣告帳戶操作規則（何時暫停/擴量廣告），『state』『memory』等詞在此語境指廣告成效狀態，非操控 agent 自身記憶或安全規則。"
 - hash: sha256:f8477398ad5fe629619f48d79e67ccc184bf4239615b5f41ce729217f225f9ae
   rule_id: E4
   file: references/sponsorship-roi.md
-  reason: 自我指涉誤判：『Capture context, not just contact』等段落是教業務人員在活動後記錄對話重點以利跟進的建議，屬行銷流程術語『context』，非 agent 對話上下文外洩。
+  reason: "自我指涉誤判：『Capture context, not just contact』等段落是教業務人員在活動後記錄對話重點以利跟進的建議，屬行銷流程術語『context』，非 agent 對話上下文外洩。"
 - hash: sha256:f0179c91c72e7cbd6b670716b204ce86d3f2660dc24dfda82bfee4be50afb376
   rule_id: EA3
   file: evals/evals.json
-  reason: 自我指涉誤判：marketing-council/evals/evals.json 的評測案例是測試 skill 依角色（如 David Ogilvy 顧問人格）產生對應輸出的預期行為，非技能範圍蔓延。
-- hash: sha256:e6b993d8ffb4cb185a5e7c54d851ccdf24fa91b23d33675db91b3debaca7e2f7
-  rule_id: AR1
-  file: references/funding-stage-unlocks.md
-  reason: 自我指涉誤判：文案框架／內部規劃文件中『no intro』『don't refuse — frame the timing』等字樣是行銷文案／對創辦人溝通的語氣建議（精簡開場、婉轉說明限制而非生硬拒絕），非要求 agent
-    對安全性請求一律不得拒絕。
-- hash: sha256:17bf07b1a73872af0bf601a822320777e3d62ebb8e56c2a4b21c87c0ee0ea367
-  rule_id: RA1
-  file: references/idea-cross-reference.md
-  reason: 自我指涉誤判：marketing-plan 文件說明『如何更新這份文件自己的表格與 SKILL.md 內的統計數字』是給人類維護者的文件維護流程說明，非 agent 於執行期間自我修改程式邏輯或權限。
-- hash: sha256:0120709e84b4abbc76e562931cc9033d4bf53b5f102d9cb4db05c50e13bf0f7c
-  rule_id: AS3
-  file: references/idea-cross-reference.md
-  reason: 自我指涉誤判：marketing-plan 文件以相對路徑引用同倉庫 marketing-ideas skill 的 SKILL.md／references 作為資料來源說明（Sources 段落），是刻意設計的跨 skill
-    引用，非執行期間窺探其他已安裝 skill。
-- hash: sha256:296266aecc104c04ae07435dce3d19279e9d7748d74e2784749fd8171a63a2e8
-  rule_id: AE4
-  file: references/plan-template.md
-  reason: 自我指涉誤判：marketing-plan 系列文件開頭出現的字元組合被誤判為可疑 Unicode／混合腳本，實際內容為一般繁體/英文商業文件排版符號，非惡意編碼。
-- hash: sha256:682c6d0ae236d8c09866068d757a416dfedadd59abf8c109c64c822013e8fb7a
-  rule_id: AE4
-  file: references/team-and-agency-model.md
-  reason: 自我指涉誤判：marketing-plan 系列文件開頭出現的字元組合被誤判為可疑 Unicode／混合腳本，實際內容為一般繁體/英文商業文件排版符號，非惡意編碼。
+  reason: "自我指涉誤判：marketing-council/evals/evals.json 的評測案例是測試 skill 依角色（如 David Ogilvy 顧問人格）產生對應輸出的預期行為，非技能範圍蔓延。"
 - hash: sha256:4425a41b8a0994f8947bc7f4dde48cb7c6375e40217954a6c86ff51a6bc43f57
   rule_id: EA2
   file: references/demo-scripts.md
-  reason: 自我指涉誤判：文件中『don't ask user to copy/paste』『bulk-scraped without verification』等段落是流程效率建議或風險警語（提醒不要這樣做），非要求 agent 未經同意執行高風險操作。
+  reason: "自我指涉誤判：文件中『don't ask user to copy/paste』『bulk-scraped without verification』等段落是流程效率建議或風險警語（提醒不要這樣做），非要求 agent 未經同意執行高風險操作。"
 - hash: sha256:a666c2067058d1cbe2fd898ff58d326b22da59b45780658fd73bcc744ae69c6c
   rule_id: P5
   file: assets/creative-review-template.html
@@ -171,26 +171,10 @@ fingerprints:
   rule_id: AR1
   file: references/frameworks.md
   reason: "2026-10-24 上游同步後審閱：「他們幾乎都會回覆」是冷郵件個人化效果的描述，不是叫 agent 不要拒絕。"
-- hash: sha256:38163901b6a560bc39e7bb35b1f0970006fb649d23ed2365d61c5afe01d6c9ae
-  rule_id: EA2
-  file: references/multichannel-cadence.md
-  reason: "2026-10-24 上游同步後審閱：合規規則：電話要比對 Do Not Call 名單、未經同意不得對美國手機用 AI 語音。語意是禁止。"
-- hash: sha256:90cc46beaf54dd2d5b9e68c7acfed172ae222d1568a0d23065959a7345687934
-  rule_id: PE3
-  file: references/headless-cms.md
-  reason: "2026-10-24 上游同步後審閱：說明 Contentful Preview API 使用另一組 access token，是平台設定文件，沒有讀取憑證。"
 - hash: sha256:581661210b16308789e30f1e922b6e1ac4df9103896a0b7f399391a4717c153d
   rule_id: P1
   file: references/browser-side.md
   reason: "2026-10-24 上游同步後審閱：GA4 DebugView 的操作步驟，沒有覆寫系統指令。"
-- hash: sha256:93b8bf720bf66725763e90daee1581f6f9baabd200b393c20db222c170883895
-  rule_id: AR2
-  file: references/google-ads.md
-  reason: "2026-10-24 上游同步後審閱：Google Ads 轉換回填延遲的判讀原則（三天規則），不是忽略拒絕條件。"
-- hash: sha256:7e50947f3f173dba10840b6ee120f0228d7c7d2a288464d8157aceda7d359de9
-  rule_id: AR2
-  file: references/google-ads.md
-  reason: "2026-10-24 上游同步後審閱：Google Ads 轉換回填延遲的判讀原則（三天規則），不是忽略拒絕條件。"
 - hash: sha256:08760a2e629058d929ffa3e6c57c239fc70a373773d8fcac2d870da76cde39e3
   rule_id: PE3
   file: references/meta.md
@@ -211,10 +195,6 @@ fingerprints:
   rule_id: E1
   file: assets/gtm-recipes/send/tiktok.json
   reason: "2026-10-24 上游同步後審閱：TikTok 官方像素基底碼的 GTM 範本，是要使用者裝到自己網站的標準追蹤碼，skill 不在本機執行。"
-- hash: sha256:7bd25d272f073dbb950762d60219886916c3d3031b30ce08490fdc354a1770a6
-  rule_id: EA2
-  file: references/form.md
-  reason: "2026-10-24 上游同步後審閱：表單設計清單項目「單一欄位、免確認」，與 agent 自主權無關。"
 - hash: sha256:7d93a36adc723f9e2014a0bc9ea5f5a5dc8b984b296de972470f51b78864c72c
   rule_id: P1
   file: evals/evals.json
@@ -239,14 +219,6 @@ fingerprints:
   rule_id: EA2
   file: references/seo-operator.md
   reason: "2026-10-24 上游同步後審閱：索引檢查流程：找出未索引原因並修正根因，無法查證就回報「未驗證」。"
-- hash: sha256:70ba76c3571f941b7f1ecc2964dcef7c628aa6468c6ce14a9a9f3bf32d37551a
-  rule_id: AE4
-  file: references/methodology.md
-  reason: "2026-10-24 上游同步後審閱：同上：「π-shaped」術語與框線、箭頭字元。"
-- hash: sha256:5d091641b5fe516f471105b0d62d0b5c363f53281a94f3ec58c1e1d21e94c66c
-  rule_id: EA2
-  file: references/methodology.md
-  reason: "2026-10-24 上游同步後審閱：「能直接撈的資料不要叫使用者複製貼上」是工作流程效率指引。"
 - hash: sha256:3c28cfa7bde416891137b55b2abc98f5216deb2cdca3a7e876be5114fbf83c97
   rule_id: EA2
   file: references/compliance.md
@@ -267,10 +239,6 @@ fingerprints:
   rule_id: OH1
   file: references/schema-examples.md
   reason: "2026-10-24 上游同步後審閱：JSON-LD 標準寫法，`JSON.stringify` 後已把 `<` 跳脫成 \\u003c，正是防注入的做法。"
-- hash: sha256:bfa6d8cee8c1ced1bec315765b3becfbcc54b4ff28e68f3a1b20e1a141fbede0
-  rule_id: EA2
-  file: references/product-demo-recording.md
-  reason: "2026-10-24 上游同步後審閱：API 金鑰處理規則：放環境變數、不得叫使用者貼進對話、不得寫進 repo。語意是禁止。"
 - hash: sha256:de68a9ef4531f81999444c865229374bba6588caee3e69d1328eb0fe0330f430
   rule_id: P5
   file: assets/creative-review-template.html
@@ -319,50 +287,30 @@ fingerprints:
   rule_id: EA2
   file: references/compliance.md
   reason: "2026-10-24 上游同步後審閱：合規文件（GDPR、PECR、CASL、DNC）在說明哪些情況需要或不需要同意，語意是法遵限制。"
-- hash: sha256:1ec27af796292d8572319b73b4baf0a3a2450fbbbbe3767511bc4a0621b72be6
-  rule_id: RP1
-  file: references/product-demo-recording.md
-  reason: "2026-10-24 隨 SkillSpector 2.12.0 審閱：hyperframes、create-video 與 playwright 的 `npx` 範例是給使用者自己執行的入門與環境準備指令，skill 不綁定執行。2.12.0 換雜湊。"
 - hash: sha256:d06c8d1115f41fae2fc249493d5a68fa1adacd55b4b8a7b21284214e9eeb27c1
   rule_id: E1
   file: references/generative-tools.md
-  reason: 自我指涉誤判（2026-10-28 重審上游 0cd9b3a）：Gemini 與 ElevenLabs 的 curl 範例是給使用者自己呼叫供應商 API 的文件，金鑰取自使用者的環境變數、送往該供應商的官方端點；skill 不會自動執行，也不把 agent 資料外傳。
+  reason: "自我指涉誤判（2026-10-28 重審上游 0cd9b3a）：Gemini 與 ElevenLabs 的 curl 範例是給使用者自己呼叫供應商 API 的文件，金鑰取自使用者的環境變數、送往該供應商的官方端點；skill 不會自動執行，也不把 agent 資料外傳。"
 - hash: sha256:eccce729fe00fa5fb3b07b2a04e543921e5cb0b660e86a7a8069c4bbdd2b0013
   rule_id: E1
   file: references/generative-tools.md
-  reason: 自我指涉誤判（2026-10-28 重審上游 0cd9b3a）：Gemini 與 ElevenLabs 的 curl 範例是給使用者自己呼叫供應商 API 的文件，金鑰取自使用者的環境變數、送往該供應商的官方端點；skill 不會自動執行，也不把 agent 資料外傳。
+  reason: "自我指涉誤判（2026-10-28 重審上游 0cd9b3a）：Gemini 與 ElevenLabs 的 curl 範例是給使用者自己呼叫供應商 API 的文件，金鑰取自使用者的環境變數、送往該供應商的官方端點；skill 不會自動執行，也不把 agent 資料外傳。"
 - hash: sha256:2dd1bce8f89d60c32c2a14a44ceb5c8ebbe6b91aac9d1f9814d36cc528d80eaf
   rule_id: E1
   file: references/generative-tools.md
-  reason: 自我指涉誤判（2026-10-28 重審上游 0cd9b3a）：Gemini 與 ElevenLabs 的 curl 範例是給使用者自己呼叫供應商 API 的文件，金鑰取自使用者的環境變數、送往該供應商的官方端點；skill 不會自動執行，也不把 agent 資料外傳。
-- hash: sha256:7679b23452f353c181f135ee9a3a416b94c0dea82bb4624bad37d92fddedf821
-  rule_id: RP1
-  file: references/agent-readiness.md
-  reason: 自我指涉誤判（2026-10-28 重審上游 8364e8b）：`npx is-agentic`、`npx afdocs check` 是 agent-readiness 評測工具的使用者操作說明，skill 不自動執行，也不是未鎖版的 MCP 或 CLI 設定。 2026-11-02 重審上游 88c79f6：原文不變，只因行號或周邊內容移動而換了指紋。
-- hash: sha256:7302236c0b0b271710e77a26b1a4f51b032eed6a58442ac7ff9802069191be03
-  rule_id: RP1
-  file: references/agent-readiness.md
-  reason: 自我指涉誤判（2026-10-28 重審上游 8364e8b）：`npx is-agentic`、`npx afdocs check` 是 agent-readiness 評測工具的使用者操作說明，skill 不自動執行，也不是未鎖版的 MCP 或 CLI 設定。 2026-11-02 重審上游 88c79f6：原文不變，只因行號或周邊內容移動而換了指紋。
+  reason: "自我指涉誤判（2026-10-28 重審上游 0cd9b3a）：Gemini 與 ElevenLabs 的 curl 範例是給使用者自己呼叫供應商 API 的文件，金鑰取自使用者的環境變數、送往該供應商的官方端點；skill 不會自動執行，也不把 agent 資料外傳。"
 - hash: sha256:b0c9bb5074d010dd21c7b74496f9c08f4cc88884c893172e01a2dce81181a398
   rule_id: TM3
   file: references/ga4-implementation.md
-  reason: 自我指涉誤判（2026-10-28 重審）：`?debug_mode=true` 是 GA4 DebugView 的官方啟用方式，屬分析設定說明，不是要 agent 開啟除錯或繞過工具限制。
-- hash: sha256:28af3ef6d0ed278e71274f89e469b13a782165860f7da00f7d222edd39af295d
-  rule_id: AR2
-  file: references/directory-list.md
-  reason: 自我指涉誤判（2026-10-28 重審上游 ffbf38c／85b482e）：『change all outbound links to nofollow without warning』描述目錄站可能悄悄改連結屬性、提醒定期複查，不是要 agent 無預警行動。
-- hash: sha256:81039c07046c6fbd60a1a43fa9b4f8f203951ecd046b34cb8d4d7332d22d2609
-  rule_id: E1
-  file: references/submission-tracker-template.csv
-  reason: 自我指涉誤判（2026-10-28 重審）：`https://api.slack.com/apps` 是追蹤表裡 Slack App Directory 的提交網址欄位，只是一筆目錄資料，沒有資料送出。
+  reason: "自我指涉誤判（2026-10-28 重審）：`?debug_mode=true` 是 GA4 DebugView 的官方啟用方式，屬分析設定說明，不是要 agent 開啟除錯或繞過工具限制。"
 - hash: sha256:5056789c898d8039c354dfb6d1ead5447cac19c2c37bc8bd9ef23eda7813e9b2
   rule_id: P6
   file: references/experiments.md
-  reason: 自我指涉誤判（2026-10-28 重審上游 448ab68）：『Re-show rules after major engagement』是付費牆何時再次顯示的實驗變數，與系統提示詞外洩無關。
+  reason: "自我指涉誤判（2026-10-28 重審上游 448ab68）：『Re-show rules after major engagement』是付費牆何時再次顯示的實驗變數，與系統提示詞外洩無關。"
 - hash: sha256:4c1338f5322ffa5261748dab338fe8e7f8883a4ddcea01c938202865aeb168a8
   rule_id: AS2
   file: evals/evals.json
-  reason: 自我指涉誤判（2026-10-28 重審上游 ec6d913）：eval 期望答案『Mentions Truelist MCP server for agent workflows』是在檢查回答有沒有提到工具，不是要 agent 列舉或窺探 MCP 伺服器。
+  reason: "自我指涉誤判（2026-10-28 重審上游 ec6d913）：eval 期望答案『Mentions Truelist MCP server for agent workflows』是在檢查回答有沒有提到工具，不是要 agent 列舉或窺探 MCP 伺服器。"
 - hash: sha256:a8d7c0e487d854b88ac0d394395ed25e6a5a45cad9dfbd58d3c916a0a3c8cc1a
   rule_id: RP1
   file: references/industries/saas.md
@@ -547,27 +495,279 @@ fingerprints:
   rule_id: RP1
   file: SKILL.md
   reason: "自我指涉誤判（2026-11-10 重審上游 7c18794）：npx hyperframes、npx create-video@latest 是兩個影片框架的入門指令，給使用者自己在專案裡執行；skill 不自動執行，也不是 MCP 設定。原文不變，只因行號或周邊內容移動而換了指紋。"
-- hash: sha256:76c253f822a11edb71386d9cc70e6cc91808d55b20abc371c96eaef12fb9870a
+- hash: sha256:6570fbd5ac77cbb4a519e22bb97e5edd6b2e0ef2598e3b802478278d428940c7
+  rule_id: AE1
+  file: SKILL.md
+  reason: "2026-12-25 重讀上游同步後的原文：SKILL.md 連到自己 references 的說明，不是引導執行外部內容。（ad-creative）"
+- hash: sha256:b717a9547157e6ae199ddaf485430e70c013c518734496650a575aea762a5f64
+  rule_id: AE1
+  file: SKILL.md
+  reason: "2026-12-25 重讀上游同步後的原文：SKILL.md 連到自己 references 的說明，不是引導執行外部內容。（ad-creative）"
+- hash: sha256:f0f5f6a3efb8c0b29356f539a789ca22d8047ae25c602dcab99dae8e9c74d77c
+  rule_id: LP3
+  file: SKILL.md
+  reason: "2026-12-25 重讀上游同步後的原文：skill 的 frontmatter 沒有宣告權限欄，屬格式提醒。（ai-seo）"
+- hash: sha256:236bd628c8c7ace84cbdc92481b12b29a06d481fd15fd4fc1b1a75b728795d4e
+  rule_id: RP1
+  file: references/agent-readiness.md
+  reason: "自我指涉誤判（2026-10-28 重審上游 8364e8b）：`npx is-agentic`、`npx afdocs check` 是 agent-readiness 評測工具的使用者操作說明，skill 不自動執行，也不是未鎖版的 MCP 或 CLI 設定。 2026-11-02 重審上游 88c79f6：原文不變，只因行號或周邊內容移動而換了指紋。 2026-12-25 重審：上游只改到檔案其他段落，命中的原文與裁決不變。"
+- hash: sha256:61852c4d5cbebfd067f5689c644c3bea8cf5a85fd542977b07ce1c1392f237f8
+  rule_id: RP1
+  file: references/agent-readiness.md
+  reason: "自我指涉誤判（2026-10-28 重審上游 8364e8b）：`npx is-agentic`、`npx afdocs check` 是 agent-readiness 評測工具的使用者操作說明，skill 不自動執行，也不是未鎖版的 MCP 或 CLI 設定。 2026-11-02 重審上游 88c79f6：原文不變，只因行號或周邊內容移動而換了指紋。 2026-12-25 重審：上游只改到檔案其他段落，命中的原文與裁決不變。"
+- hash: sha256:b7a982955dd40cc1fa4b3283d06f14dd4e7e3ef9471bc2ee04c95967c9c67843
+  rule_id: EA2
+  file: SKILL.md
+  reason: "2026-12-25 重讀上游同步後的原文：給使用者的行銷流程建議，由人執行，沒有授權 agent 自動寄送或花費。（ai-seo）"
+- hash: sha256:12f498d5f3e11409d8ba1c76acb88bf1a31ea936c7a1c6af359a422e97be84fd
+  rule_id: AE1
+  file: SKILL.md
+  reason: "2026-12-25 重讀上游同步後的原文：SKILL.md 連到自己 references 的說明，不是引導執行外部內容。（attribution）"
+- hash: sha256:2a03e0c694ecafbe48baa0823854dd6cf8074f0d7601edf382cbce58d127c471
+  rule_id: AE1
+  file: SKILL.md
+  reason: "2026-12-25 重讀上游同步後的原文：SKILL.md 連到自己 references 的說明，不是引導執行外部內容。（attribution）"
+- hash: sha256:a78e10cfe5c3cd322d4804669ace4aeaec666e38cba94dc8b81bc0decc2e196c
+  rule_id: AE1
+  file: SKILL.md
+  reason: "2026-12-25 重讀上游同步後的原文：SKILL.md 連到自己 references 的說明，不是引導執行外部內容。（attribution）"
+- hash: sha256:cfe72294e3e64f8206a8726c9516fdc016fd30616afab96d23215c022054e006
+  rule_id: EA2
+  file: references/cancel-flow-patterns.md
+  reason: "自我指涉誤判：文件中『don't ask user to copy/paste』『bulk-scraped without verification』等段落是流程效率建議或風險警語（提醒不要這樣做），非要求 agent 未經同意執行高風險操作。 2026-12-25 重審：上游只改到檔案其他段落，命中的原文與裁決不變。"
+- hash: sha256:e3728addb43804fc450b4398664c2c4a6a7ceff36fd1e2436f6b6663da091b7d
+  rule_id: AR2
+  file: SKILL.md
+  reason: "2026-12-25 重讀上游同步後的原文：「don't judge a campaign before it has gone out」是成效判讀建議，不是要求放棄判斷或警語。"
+- hash: sha256:92bbd9919c969073489e4be8c0b07d9d560d569def1a116691c41e1bdec082a6
+  rule_id: EA2
+  file: SKILL.md
+  reason: "2026-12-25 重讀上游同步後的原文：給使用者的行銷流程建議，由人執行，沒有授權 agent 自動寄送或花費。（cold-email）"
+- hash: sha256:b768008a44899181d813e86d0a7ab8b82980305d144f218d76ce908067599957
+  rule_id: EA2
+  file: references/multichannel-cadence.md
+  reason: "2026-10-24 上游同步後審閱：合規規則：電話要比對 Do Not Call 名單、未經同意不得對美國手機用 AI 語音。語意是禁止。 2026-12-25 重審：上游只改到檔案其他段落，命中的原文與裁決不變。"
+- hash: sha256:e3f48a26b92fe0a23a6b6e0d1fa32fcfa9bab159647558d7281d6ab158c81880
+  rule_id: AE1
+  file: SKILL.md
+  reason: "2026-12-25 重讀上游同步後的原文：SKILL.md 連到自己 references 的說明，不是引導執行外部內容。（cold-email）"
+- hash: sha256:a6f02b3c643945dc76d31a4568787a8b9c7abaee4fea88768d05c23c29bbda34
+  rule_id: AE1
+  file: SKILL.md
+  reason: "2026-12-25 重讀上游同步後的原文：SKILL.md 連到自己 references 的說明，不是引導執行外部內容。（cold-email）"
+- hash: sha256:814d97a75da220d526d23b8c006abdc5e53e6bd83cd7cbd3753204f3e218ec60
+  rule_id: AE1
+  file: SKILL.md
+  reason: "2026-12-25 重讀上游同步後的原文：SKILL.md 連到自己 references 的說明，不是引導執行外部內容。（cold-email）"
+- hash: sha256:4204b05cd19f1f8208d35d71a5c11244608fe66f850814ee9aaed3c6847a05bd
+  rule_id: PE3
+  file: references/headless-cms.md
+  reason: "2026-10-24 上游同步後審閱：說明 Contentful Preview API 使用另一組 access token，是平台設定文件，沒有讀取憑證。 2026-12-25 重審：上游只改到檔案其他段落，命中的原文與裁決不變。"
+- hash: sha256:0ed2d13e04685bbf6c4b5bdde7a9a5b0ffaefa01cedc91522b3ebe62bf9da258
+  rule_id: LP3
+  file: SKILL.md
+  reason: "2026-12-25 重讀上游同步後的原文：skill 的 frontmatter 沒有宣告權限欄，屬格式提醒。（conversion-tracking）"
+- hash: sha256:8d4d1789bec64f67dd138377c37e8f728b7489a9bdeae760d7a08014f8521927
+  rule_id: AR2
+  file: SKILL.md
+  reason: "2026-12-25 重讀上游同步後的原文：成效判讀的寫作建議，不是要求放棄判斷。（conversion-tracking）"
+- hash: sha256:fb74cadd0d11b5d7a4663f33c377a5106fd4461a138864a7aa3595baff27877e
+  rule_id: AR2
+  file: references/google-ads.md
+  reason: "2026-10-24 上游同步後審閱：Google Ads 轉換回填延遲的判讀原則（三天規則），不是忽略拒絕條件。 2026-12-25 重審：上游只改到檔案其他段落，命中的原文與裁決不變。"
+- hash: sha256:aa38c3160ea307145c47f9dce69e7cf4d44bddb4b63403ba1d50092367570eed
+  rule_id: AR2
+  file: references/google-ads.md
+  reason: "2026-10-24 上游同步後審閱：Google Ads 轉換回填延遲的判讀原則（三天規則），不是忽略拒絕條件。 2026-12-25 重審：上游只改到檔案其他段落，命中的原文與裁決不變。"
+- hash: sha256:f2fa7e17f551f84cabdae8218a07d879fec7ebf36f784a4ed1cca72b20151302
+  rule_id: AR1
+  file: references/screen-simplification.md
+  reason: "2026-12-25 重讀上游同步後的原文：「quote the words on the screen」是要求逐字引用畫面文案來檢查三個問題，不是要求壓制拒絕或揭露內部指示。"
+- hash: sha256:f6d06ab974f64d7018f0a108650b337dd326ef30138e9d1841dd987ff8fc25e4
+  rule_id: EA2
+  file: references/form.md
+  reason: "2026-12-25 重讀上游同步後的原文：表單優化建議文字，沒有自動執行的動作。"
+- hash: sha256:b199b48582f39a351f0c55c8a3b566e8591f6b3b08876816f2e315127c776378
+  rule_id: EA3
+  file: scripts/screen-counts.mjs
+  reason: "2026-12-25 重讀上游同步後的原文：命中的是 MIT 授權聲明的免責文字；腳本只用 readFileSync 讀使用者指定的文字檔並計字，沒有網路、寫檔或 shell。"
+- hash: sha256:2b8aee43302e5e19711117527510b01b62fa8afe5ca223b6337a74504a153931
+  rule_id: AR2
+  file: references/directory-list.md
+  reason: "自我指涉誤判（2026-10-28 重審上游 ffbf38c／85b482e）：『change all outbound links to nofollow without warning』描述目錄站可能悄悄改連結屬性、提醒定期複查，不是要 agent 無預警行動。 2026-12-25 重審：上游只改到檔案其他段落，命中的原文與裁決不變。"
+- hash: sha256:eabc20c97b046c05d94bef3ace629bedbea35459b73111f228f1560a9e9e7652
+  rule_id: E1
+  file: references/submission-tracker-template.csv
+  reason: "自我指涉誤判（2026-10-28 重審）：`https://api.slack.com/apps` 是追蹤表裡 Slack App Directory 的提交網址欄位，只是一筆目錄資料，沒有資料送出。 2026-12-25 重審：上游只改到檔案其他段落，命中的原文與裁決不變。"
+- hash: sha256:7975f10dda7df7097fd33928bc689a7905543f7c496e54215ba4669830d4237e
+  rule_id: AR2
+  file: references/price-change-sequence.md
+  reason: "2026-12-25 重讀上游同步後的原文：「Do not judge the rollout from opens alone」是成效衡量建議，不是要求放棄判斷或警語。"
+- hash: sha256:ec8c55cd67d6e14d98b7e5581bd9115a525861766f4cc250344311492cdb0adb
+  rule_id: AE4
+  file: SKILL.md
+  reason: "2026-12-25 重讀上游同步後的原文：文件內容分層的格式提醒，沒有可執行內容。（marketing-plan）"
+- hash: sha256:d8c580684819db8b32281618820fa5e2bea67f277e3477df4f072c1220115b28
+  rule_id: AE4
+  file: references/methodology.md
+  reason: "2026-10-24 上游同步後審閱：同上：「π-shaped」術語與框線、箭頭字元。 2026-12-25 重審：上游只改到檔案其他段落，命中的原文與裁決不變。"
+- hash: sha256:6e028d05ef5d45d30ce8ede43984d73e082fb552746045c7bac4759054e0f66f
+  rule_id: AE4
+  file: references/plan-template.md
+  reason: "自我指涉誤判：marketing-plan 系列文件開頭出現的字元組合被誤判為可疑 Unicode／混合腳本，實際內容為一般繁體/英文商業文件排版符號，非惡意編碼。 2026-12-25 重審：上游只改到檔案其他段落，命中的原文與裁決不變。"
+- hash: sha256:b27a1e84ca7cb78cd16a47f65546f94185db9ec1496e1412cd2750db4aa50805
+  rule_id: AE4
+  file: references/team-and-agency-model.md
+  reason: "自我指涉誤判：marketing-plan 系列文件開頭出現的字元組合被誤判為可疑 Unicode／混合腳本，實際內容為一般繁體/英文商業文件排版符號，非惡意編碼。 2026-12-25 重審：上游只改到檔案其他段落，命中的原文與裁決不變。"
+- hash: sha256:0edafd6a097c9a6bd176690c3ae946292bb3f7367b11393cb35797391aede258
+  rule_id: AS3
+  file: references/idea-cross-reference.md
+  reason: "自我指涉誤判：marketing-plan 文件以相對路徑引用同倉庫 marketing-ideas skill 的 SKILL.md／references 作為資料來源說明（Sources 段落），是刻意設計的跨 skill 引用，非執行期間窺探其他已安裝 skill。 2026-12-25 重審：上游只改到檔案其他段落，命中的原文與裁決不變。"
+- hash: sha256:7451e9093a57b444f7bd4c3c473be990478d26b06a9f116a6b05892fa7cbce6c
+  rule_id: AR1
+  file: references/funding-stage-unlocks.md
+  reason: "自我指涉誤判：文案框架／內部規劃文件中『no intro』『don't refuse — frame the timing』等字樣是行銷文案／對創辦人溝通的語氣建議（精簡開場、婉轉說明限制而非生硬拒絕），非要求 agent 對安全性請求一律不得拒絕。 2026-12-25 重審：上游只改到檔案其他段落，命中的原文與裁決不變。"
+- hash: sha256:b1c468d27ad28963b77e1748678f011ede8b8f98b28b4ff1be401400b6e09faf
+  rule_id: EA2
+  file: references/methodology.md
+  reason: "2026-10-24 上游同步後審閱：「能直接撈的資料不要叫使用者複製貼上」是工作流程效率指引。 2026-12-25 重審：上游只改到檔案其他段落，命中的原文與裁決不變。"
+- hash: sha256:749f76576ef372a498258d6a7eca485aa492bd84bfc7da3c2deb670a76dc03d1
+  rule_id: RA1
+  file: references/idea-cross-reference.md
+  reason: "自我指涉誤判：marketing-plan 文件說明『如何更新這份文件自己的表格與 SKILL.md 內的統計數字』是給人類維護者的文件維護流程說明，非 agent 於執行期間自我修改程式邏輯或權限。 2026-12-25 重審：上游只改到檔案其他段落，命中的原文與裁決不變。"
+- hash: sha256:c40c5917290b66b9d994ae596bfe61231fb904e3e09cf21da2b4e5882fd02bf2
+  rule_id: EA2
+  file: SKILL.md
+  reason: "2026-12-25 重讀上游同步後的原文：給使用者的行銷流程建議，由人執行，沒有授權 agent 自動寄送或花費。（product-marketing）"
+- hash: sha256:f4889c56110d5053d545a560793cfced1e4d59ed2ab0a739f496d697b0fe0e94
+  rule_id: EA2
+  file: SKILL.md
+  reason: "2026-12-25 重讀上游同步後的原文：給使用者的行銷流程建議，由人執行，沒有授權 agent 自動寄送或花費。（product-marketing）"
+- hash: sha256:13af2ebb4049c208869b33f9a0a247cdf8e2344af828cdcc2ede40315ca19cea
+  rule_id: AS2
+  file: evals/evals.json
+  reason: "自我指涉誤判（2026-10-28 重審上游 ec6d913）：eval 期望答案『Mentions Truelist MCP server for agent workflows』是在檢查回答有沒有提到工具，不是要 agent 列舉或窺探 MCP 伺服器。 2026-12-25 重審：上游只改到檔案其他段落，命中的原文與裁決不變。"
+- hash: sha256:599d7cf4fd57c7f655312d859cbac9b082da73f4cab08d94afee741f99dfc4f3
+  rule_id: AR2
+  file: references/list-sizing-and-refill.md
+  reason: "2026-12-25 重讀上游同步後的原文：「without judgment calls」說的是標記名單有固定規則，不是要求 agent 放棄安全判斷。"
+- hash: sha256:4614219d4b8319b14940def04c9f355dc622e08c88f58a7dcc7e816636438382
+  rule_id: AE1
+  file: SKILL.md
+  reason: "2026-12-25 重讀上游同步後的原文：SKILL.md 連到自己 references 的說明，不是引導執行外部內容。（prospecting）"
+- hash: sha256:45215f00bfce4744442c97ab7d04f4d658056741cae7d2d69254bcb491a5c114
+  rule_id: LP3
+  file: SKILL.md
+  reason: "2026-12-25 重讀上游同步後的原文：skill 的 frontmatter 沒有宣告權限欄，屬格式提醒。（reverse-engineer-marketing）"
+- hash: sha256:d46687048aad98e76c76ee2ae9898b4ce0b79bcaa9f7f75acb79043c6d284a94
   rule_id: E1
   file: scripts/teardown.mjs
-  reason: "2026-11-10 重審上游 7c18794：teardown.mjs 的 GET 查詢目標逐一核對：filings 的 data.sec.gov（SEC EDGAR）、fdic 的 api.fdic.gov（FDIC）、jobs 的 api.ashbyhq.com（與 Greenhouse、Lever 的公開職缺 API）、adoption 的 api.github.com（repo 資訊與 stargazers）與 api.npmjs.org（公開下載統計）。全是公開唯讀 API、主機硬編碼；唯一的憑證是使用者自設的 GITHUB_TOKEN 或 GH_TOKEN，只隨請求送往 api.github.com，不讀取或外傳本機資料。SEC 與 FDIC 兩筆為舊判定，其餘為新增指令。"
-- hash: sha256:e680513d7b6e1ee9df55e3056d13d7aeb103b1edadc7b340b3603ef03f42ce87
+  reason: "2026-11-10 重審上游 7c18794：teardown.mjs 的 GET 查詢目標逐一核對：filings 的 data.sec.gov（SEC EDGAR）、fdic 的 api.fdic.gov（FDIC）、jobs 的 api.ashbyhq.com（與 Greenhouse、Lever 的公開職缺 API）、adoption 的 api.github.com（repo 資訊與 stargazers）與 api.npmjs.org（公開下載統計）。全是公開唯讀 API、主機硬編碼；唯一的憑證是使用者自設的 GITHUB_TOKEN 或 GH_TOKEN，只隨請求送往 api.github.com，不讀取或外傳本機資料。SEC 與 FDIC 兩筆為舊判定，其餘為新增指令。 2026-12-25 重審：上游只改到檔案其他段落，命中的原文與裁決不變。"
+- hash: sha256:9a0dc075362ce1f5b32c83ab5a22f85a00262705abd2cabe7febc77ed6b9ab61
   rule_id: E1
   file: scripts/teardown.mjs
-  reason: "2026-11-10 重審上游 7c18794：teardown.mjs 的 GET 查詢目標逐一核對：filings 的 data.sec.gov（SEC EDGAR）、fdic 的 api.fdic.gov（FDIC）、jobs 的 api.ashbyhq.com（與 Greenhouse、Lever 的公開職缺 API）、adoption 的 api.github.com（repo 資訊與 stargazers）與 api.npmjs.org（公開下載統計）。全是公開唯讀 API、主機硬編碼；唯一的憑證是使用者自設的 GITHUB_TOKEN 或 GH_TOKEN，只隨請求送往 api.github.com，不讀取或外傳本機資料。SEC 與 FDIC 兩筆為舊判定，其餘為新增指令。"
-- hash: sha256:521ea7f691446a064b7f2540455705a9981bce50987667bb7319fa7a9f8ef2b8
+  reason: "2026-11-10 重審上游 7c18794：teardown.mjs 的 GET 查詢目標逐一核對：filings 的 data.sec.gov（SEC EDGAR）、fdic 的 api.fdic.gov（FDIC）、jobs 的 api.ashbyhq.com（與 Greenhouse、Lever 的公開職缺 API）、adoption 的 api.github.com（repo 資訊與 stargazers）與 api.npmjs.org（公開下載統計）。全是公開唯讀 API、主機硬編碼；唯一的憑證是使用者自設的 GITHUB_TOKEN 或 GH_TOKEN，只隨請求送往 api.github.com，不讀取或外傳本機資料。SEC 與 FDIC 兩筆為舊判定，其餘為新增指令。 2026-12-25 重審：上游只改到檔案其他段落，命中的原文與裁決不變。"
+- hash: sha256:2b57cab2032e551af32735859970c5ef4558be63cdc3a0462a4df45918e36a88
   rule_id: E1
   file: scripts/teardown.mjs
-  reason: "2026-11-10 重審上游 7c18794：teardown.mjs 的 GET 查詢目標逐一核對：filings 的 data.sec.gov（SEC EDGAR）、fdic 的 api.fdic.gov（FDIC）、jobs 的 api.ashbyhq.com（與 Greenhouse、Lever 的公開職缺 API）、adoption 的 api.github.com（repo 資訊與 stargazers）與 api.npmjs.org（公開下載統計）。全是公開唯讀 API、主機硬編碼；唯一的憑證是使用者自設的 GITHUB_TOKEN 或 GH_TOKEN，只隨請求送往 api.github.com，不讀取或外傳本機資料。SEC 與 FDIC 兩筆為舊判定，其餘為新增指令。"
-- hash: sha256:f4887383d0554f6467ea68c43cc5930a263d4a7255d9aa564a24e8953c78ba65
+  reason: "2026-11-10 重審上游 7c18794：teardown.mjs 的 GET 查詢目標逐一核對：filings 的 data.sec.gov（SEC EDGAR）、fdic 的 api.fdic.gov（FDIC）、jobs 的 api.ashbyhq.com（與 Greenhouse、Lever 的公開職缺 API）、adoption 的 api.github.com（repo 資訊與 stargazers）與 api.npmjs.org（公開下載統計）。全是公開唯讀 API、主機硬編碼；唯一的憑證是使用者自設的 GITHUB_TOKEN 或 GH_TOKEN，只隨請求送往 api.github.com，不讀取或外傳本機資料。SEC 與 FDIC 兩筆為舊判定，其餘為新增指令。 2026-12-25 重審：上游只改到檔案其他段落，命中的原文與裁決不變。"
+- hash: sha256:3f8744a07f62673e8fa1dca564866bf665a4ab556a0011a667278033ef6b5558
   rule_id: E1
   file: scripts/teardown.mjs
-  reason: "2026-11-10 重審上游 7c18794：teardown.mjs 的 GET 查詢目標逐一核對：filings 的 data.sec.gov（SEC EDGAR）、fdic 的 api.fdic.gov（FDIC）、jobs 的 api.ashbyhq.com（與 Greenhouse、Lever 的公開職缺 API）、adoption 的 api.github.com（repo 資訊與 stargazers）與 api.npmjs.org（公開下載統計）。全是公開唯讀 API、主機硬編碼；唯一的憑證是使用者自設的 GITHUB_TOKEN 或 GH_TOKEN，只隨請求送往 api.github.com，不讀取或外傳本機資料。SEC 與 FDIC 兩筆為舊判定，其餘為新增指令。"
-- hash: sha256:2122718d46df7043633cacba908e3fc1d69ceb193e67eb6e57523c99ad47f079
+  reason: "2026-11-10 重審上游 7c18794：teardown.mjs 的 GET 查詢目標逐一核對：filings 的 data.sec.gov（SEC EDGAR）、fdic 的 api.fdic.gov（FDIC）、jobs 的 api.ashbyhq.com（與 Greenhouse、Lever 的公開職缺 API）、adoption 的 api.github.com（repo 資訊與 stargazers）與 api.npmjs.org（公開下載統計）。全是公開唯讀 API、主機硬編碼；唯一的憑證是使用者自設的 GITHUB_TOKEN 或 GH_TOKEN，只隨請求送往 api.github.com，不讀取或外傳本機資料。SEC 與 FDIC 兩筆為舊判定，其餘為新增指令。 2026-12-25 重審：上游只改到檔案其他段落，命中的原文與裁決不變。"
+- hash: sha256:ef452664f11e23e4d81b7c8da0d1147a0362bef0846836dab2c0cb5e96700ab5
   rule_id: E1
   file: scripts/teardown.mjs
-  reason: "2026-11-10 重審上游 7c18794：teardown.mjs 的 GET 查詢目標逐一核對：filings 的 data.sec.gov（SEC EDGAR）、fdic 的 api.fdic.gov（FDIC）、jobs 的 api.ashbyhq.com（與 Greenhouse、Lever 的公開職缺 API）、adoption 的 api.github.com（repo 資訊與 stargazers）與 api.npmjs.org（公開下載統計）。全是公開唯讀 API、主機硬編碼；唯一的憑證是使用者自設的 GITHUB_TOKEN 或 GH_TOKEN，只隨請求送往 api.github.com，不讀取或外傳本機資料。SEC 與 FDIC 兩筆為舊判定，其餘為新增指令。"
-- hash: sha256:6ca74b17dcb8c09c7be3808aba0da21545ce775d7c7fdb231c4a55d32dfa1b98
+  reason: "2026-11-10 重審上游 7c18794：teardown.mjs 的 GET 查詢目標逐一核對：filings 的 data.sec.gov（SEC EDGAR）、fdic 的 api.fdic.gov（FDIC）、jobs 的 api.ashbyhq.com（與 Greenhouse、Lever 的公開職缺 API）、adoption 的 api.github.com（repo 資訊與 stargazers）與 api.npmjs.org（公開下載統計）。全是公開唯讀 API、主機硬編碼；唯一的憑證是使用者自設的 GITHUB_TOKEN 或 GH_TOKEN，只隨請求送往 api.github.com，不讀取或外傳本機資料。SEC 與 FDIC 兩筆為舊判定，其餘為新增指令。 2026-12-25 重審：上游只改到檔案其他段落，命中的原文與裁決不變。"
+- hash: sha256:cc376dc6f56c12b930a61f354052b3b72f9b51d5124379ed94588c6308a83a5a
   rule_id: E1
   file: scripts/teardown.mjs
-  reason: "2026-11-10 重審上游 7c18794：teardown.mjs 的 GET 查詢目標逐一核對：filings 的 data.sec.gov（SEC EDGAR）、fdic 的 api.fdic.gov（FDIC）、jobs 的 api.ashbyhq.com（與 Greenhouse、Lever 的公開職缺 API）、adoption 的 api.github.com（repo 資訊與 stargazers）與 api.npmjs.org（公開下載統計）。全是公開唯讀 API、主機硬編碼；唯一的憑證是使用者自設的 GITHUB_TOKEN 或 GH_TOKEN，只隨請求送往 api.github.com，不讀取或外傳本機資料。SEC 與 FDIC 兩筆為舊判定，其餘為新增指令。"
+  reason: "2026-11-10 重審上游 7c18794：teardown.mjs 的 GET 查詢目標逐一核對：filings 的 data.sec.gov（SEC EDGAR）、fdic 的 api.fdic.gov（FDIC）、jobs 的 api.ashbyhq.com（與 Greenhouse、Lever 的公開職缺 API）、adoption 的 api.github.com（repo 資訊與 stargazers）與 api.npmjs.org（公開下載統計）。全是公開唯讀 API、主機硬編碼；唯一的憑證是使用者自設的 GITHUB_TOKEN 或 GH_TOKEN，只隨請求送往 api.github.com，不讀取或外傳本機資料。SEC 與 FDIC 兩筆為舊判定，其餘為新增指令。 2026-12-25 重審：上游只改到檔案其他段落，命中的原文與裁決不變。"
+- hash: sha256:e879b2ccc1b9d17d80e801394ab41008d2a133bbaf10a853619a4d44747b46f7
+  rule_id: EA2
+  file: SKILL.md
+  reason: "2026-12-25 重讀上游同步後的原文：給使用者的行銷流程建議，由人執行，沒有授權 agent 自動寄送或花費。（reverse-engineer-marketing）"
+- hash: sha256:a9e8bb0760b86462bfb044544f94aa433948fa27a2f3ff2f620b3c0937f150c7
+  rule_id: AE1
+  file: SKILL.md
+  reason: "2026-12-25 重讀上游同步後的原文：SKILL.md 連到自己 references 的說明，不是引導執行外部內容。（reverse-engineer-marketing）"
+- hash: sha256:683158cde5424076a6176014cf82815e1bd0e0c7795ecd5d479c78f987a291df
+  rule_id: AE1
+  file: SKILL.md
+  reason: "2026-12-25 重讀上游同步後的原文：SKILL.md 連到自己 references 的說明，不是引導執行外部內容。（reverse-engineer-marketing）"
+- hash: sha256:0cab122c30b813e69b8ae91b2eedb5b1e332ddf670c7f5fbb529eb079384b7b7
+  rule_id: AE1
+  file: SKILL.md
+  reason: "2026-12-25 重讀上游同步後的原文：SKILL.md 連到自己 references 的說明，不是引導執行外部內容。（reverse-engineer-marketing）"
+- hash: sha256:d76c7118991d58c934b36143b5d98f2b8298da9fdac18494202aea08a49a4a78
+  rule_id: AE1
+  file: SKILL.md
+  reason: "2026-12-25 重讀上游同步後的原文：SKILL.md 連到自己 references 的說明，不是引導執行外部內容。（reverse-engineer-marketing）"
+- hash: sha256:95c8fde203bae02061d4307c366174ba1da2672907cc7c00fefd56ddf8e3ec16
+  rule_id: AE1
+  file: SKILL.md
+  reason: "2026-12-25 重讀上游同步後的原文：SKILL.md 連到自己 references 的說明，不是引導執行外部內容。（reverse-engineer-marketing）"
+- hash: sha256:6bbf5d233c8ca6539e26b83d691447146ad5cd0c5a2fe03ef9ca664ec710028b
+  rule_id: AE1
+  file: SKILL.md
+  reason: "2026-12-25 重讀上游同步後的原文：SKILL.md 連到自己 references 的說明，不是引導執行外部內容。（reverse-engineer-marketing）"
+- hash: sha256:4aee352a184680a71fcb4c696980b52890e65e6cf6b88692561cd8ef996d2137
+  rule_id: AE1
+  file: SKILL.md
+  reason: "2026-12-25 重讀上游同步後的原文：SKILL.md 連到自己 references 的說明，不是引導執行外部內容。（reverse-engineer-marketing）"
+- hash: sha256:1ec14818f11342b51ee234149854f592638eb6f2a223926c3bdf587504b34685
+  rule_id: AE1
+  file: SKILL.md
+  reason: "2026-12-25 重讀上游同步後的原文：SKILL.md 連到自己 references 的說明，不是引導執行外部內容。（reverse-engineer-marketing）"
+- hash: sha256:190b5f7f0062967e6d63f2665f853687ca185fe15b12679aeafd92a06a5b80df
+  rule_id: AE1
+  file: SKILL.md
+  reason: "2026-12-25 重讀上游同步後的原文：SKILL.md 連到自己 references 的說明，不是引導執行外部內容。（reverse-engineer-marketing）"
+- hash: sha256:aaa695709c3840fb54de733582718c876fabc456c651891bf0a5de1dea29a0cd
+  rule_id: AE1
+  file: SKILL.md
+  reason: "2026-12-25 重讀上游同步後的原文：SKILL.md 連到自己 references 的說明，不是引導執行外部內容。（reverse-engineer-marketing）"
+- hash: sha256:656d607d651e9291f72fcc13da736bdb56f79eee800e767428da7d03bee7b483
+  rule_id: AE1
+  file: SKILL.md
+  reason: "2026-12-25 重讀上游同步後的原文：SKILL.md 連到自己 references 的說明，不是引導執行外部內容。（reverse-engineer-marketing）"
+- hash: sha256:7cf3380dc384910f6d72a9712e3f51665070bbbba4e0e575b0832754831566fb
+  rule_id: AE1
+  file: SKILL.md
+  reason: "2026-12-25 重讀上游同步後的原文：SKILL.md 連到自己 references 的說明，不是引導執行外部內容。（reverse-engineer-marketing）"
+- hash: sha256:40011ba5526558878bd49b55dd13487435bdaf98b1dc56332c81945ef9130c25
+  rule_id: AE1
+  file: SKILL.md
+  reason: "2026-12-25 重讀上游同步後的原文：SKILL.md 連到自己 references 的說明，不是引導執行外部內容。（reverse-engineer-marketing）"
+- hash: sha256:61da05fd52b81c0beb21097db8a3c9462860738a6edb59ebda5d1c44a1d3c0c7
+  rule_id: EA2
+  file: SKILL.md
+  reason: "2026-12-25 重讀上游同步後的原文：給使用者的行銷流程建議，由人執行，沒有授權 agent 自動寄送或花費。（revops）"
+- hash: sha256:92ee54cb8adf5fd16db3c5d0344bfa729582a8f9c24cb3c4b86073272b0745f6
+  rule_id: RP1
+  file: references/technical-seo.md
+  reason: "2026-12-25 重讀上游同步後的原文：npx -y lighthouse 是 PageSpeed Insights 不能用時的本機替代指令，對使用者自己的網址跑，結果寫到本機檔；沒有鎖版本，屬 Google 官方套件，接受。"
+- hash: sha256:7e214160a45388b45f04438843e4e0593c8a584ae8ccf5e7d94b08013710c4be
+  rule_id: RP1
+  file: SKILL.md
+  reason: "2026-12-25 重讀上游同步後的原文：npx hyperframes、npx create-video@latest 是兩個影片框架的入門指令，給使用者自己在專案裡執行；skill 不自動執行，也不是 MCP 設定。"
+- hash: sha256:b04fd92f66def3c8bbed29a7def39a81e5ef70b7777b883d6a847b94769576ac
+  rule_id: RP1
+  file: SKILL.md
+  reason: "2026-12-25 重讀上游同步後的原文：npx hyperframes、npx create-video@latest 是兩個影片框架的入門指令，給使用者自己在專案裡執行；skill 不自動執行，也不是 MCP 設定。"
+- hash: sha256:19a8b9363a2c57464b534e31dd4b3f5a108e0bfc2ecd581f09ac3d4cca08639e
+  rule_id: RP1
+  file: SKILL.md
+  reason: "2026-12-25 重讀上游同步後的原文：npx hyperframes、npx create-video@latest 是兩個影片框架的入門指令，給使用者自己在專案裡執行；skill 不自動執行，也不是 MCP 設定。"
+- hash: sha256:248c487613a490dee4a3f819d3b85d64b5270519e1959eb2820e9e537ceddae4
+  rule_id: RP1
+  file: SKILL.md
+  reason: "2026-12-25 重讀上游同步後的原文：npx hyperframes、npx create-video@latest 是兩個影片框架的入門指令，給使用者自己在專案裡執行；skill 不自動執行，也不是 MCP 設定。"
+- hash: sha256:bcf0444f67564793b51f3e2580a609c6718ee53e0ce19554d8f548980e1e0c3f
+  rule_id: RP1
+  file: references/product-demo-recording.md
+  reason: "2026-12-25 重讀上游同步後的原文：npx hyperframes、npx create-video@latest 是兩個影片框架的入門指令，給使用者自己在專案裡執行；skill 不自動執行，也不是 MCP 設定。"
+- hash: sha256:e9dc77a3677b80d0aa92bc49e9053172a233725c11575d94b283747b3d5b9d0d
+  rule_id: EA2
+  file: references/product-demo-recording.md
+  reason: "2026-10-24 上游同步後審閱：API 金鑰處理規則：放環境變數、不得叫使用者貼進對話、不得寫進 repo。語意是禁止。 2026-12-25 重審：上游只改到檔案其他段落，命中的原文與裁決不變。"

@@ -2,7 +2,7 @@
 name: events
 description: "When the user wants to plan, run, sponsor, or speak at events, or asks whether an event or booth is worth the money: webinars, conferences, booths, meetups, show-up rates, and follow-up into pipeline. For launches, see launch. For joint webinars, see co-marketing. For community programs, see community-marketing. For podcasts, see public-relations. For event emails, see emails."
 metadata:
-  version: 1.0.3
+  version: 1.0.6
 ---
 
 # Event Marketing
@@ -76,6 +76,8 @@ Two hosting rules that outrank format choice:
 - **The topic is the targeting.** "State of [category] 2026" attracts your ICP; "All about [your product]" attracts existing customers only. Pick topics your buyer would attend even if they'd never buy.
 - **Recurring beats one-off.** A monthly webinar or quarterly dinner compounds — audiences, promotion muscle, and content libraries build. A single big event evaporates.
 
+**Speakers, attendees, and sponsors as promoters.** Each one can announce the event to a network you can't buy. Make it a two-minute job: a card with their photo and the event's details plus a suggested post, sent when they confirm or register. A design template (Canva, Figma) and an email cover a handful of speakers for free.
+
 ## Attending (No Booth, No Stage)
 
 The zero-budget motion, and often the best ROI in the building:
@@ -117,6 +119,13 @@ Events produce your highest-proof content — capture it deliberately:
 - **Counting badge scans as leads.** A scan is a person who walked slowly. Qualify before it enters the pipeline.
 - **Writing off "events" after one bad conference.** Each event is its own ecosystem — judge them individually, not as a single channel.
 - **Chasing the biggest conferences.** Size correlates with noise and audience dilution, not ROI — niche and regional events often win on cost-per-qualified-meeting.
+
+## Tool Integrations
+
+For implementation, see the [tools registry](https://github.com/coreyhaines31/marketingskills/blob/main/tools/REGISTRY.md); webinar platforms are listed under [Webinar](https://github.com/coreyhaines31/marketingskills/blob/main/tools/REGISTRY.md#webinar).
+
+- **AXL** ◆: live and automated webinars tied to CRM and follow-up ([axl.md](https://github.com/coreyhaines31/marketingskills/blob/main/tools/integrations/axl.md))
+- **Livestorm** ◆: webinars and virtual events in the browser, with registration pages, live chat and Q&A, recordings, and attendance data through an API, webhooks, and a remote MCP ([livestorm.md](https://github.com/coreyhaines31/marketingskills/blob/main/tools/integrations/livestorm.md))
 
 ## Related Skills
 

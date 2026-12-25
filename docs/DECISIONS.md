@@ -1122,3 +1122,22 @@ commit 軸實查無新提交（`e85f3cb` 仍是上游 `main` 頭）。`#896` 在
 - **#165（`scripts/check-hidden-content.mjs`，`won't fix`）**：本機開發期的掃描腳本，`stat` 與 `read` 之間沒有權限邊界或攻擊者，競態最多是漏掃或重複回報一個檔。
 - **#166、#167（`tools/clis/wistia.js`、`instantly.js`，`false positive`）**：CLI 把使用者指定的 `--srt-file`／`--file` 內容上傳到固定的廠商主機（`BASE_URL` 是常數）；檔案資料只進請求本文，不決定目的地。
 - 以上皆為上游檔，沒有改動，不新增分歧。
+
+## 2026-12-25：上游同步到 `52e78c7`（2.14.65；PR #1279、issue #1268）
+
+**範圍與方法**：以上一個水位 `8fd2fca` 為 base 對 `8fd2fca..52e78c7`（213 筆 commit、207 檔）做三方套用。讀過提交清單，並通讀新增的可執行檔（`check-ai-crawlers.mjs`、`screen-counts.mjs`、`check-json-duplicates.mjs`、`clay.js`、`teardown.mjs` 的差異）；新增行沒有管線執行或編碼內容。
+
+| 項目 | 判定 |
+|---|---|
+| skill 內容更新（ads、ai-seo、cold-email、prospecting、cro、revops、emails、launch 等）、`teardown.mjs` 的 SSRF 與大小上限修正、CLI 修正（clay、exa、google-ads） | 採用 |
+| GitHub Actions 釘到 SHA、JSON 重複鍵檢查 | 採用；`check-json.yml` 加上與其他上游 workflow 相同的 repo 閘門 |
+| 新的廠商整合指南（23 份）、`searchapi.js`、`tapline.js` 及其測試、`partners.json`、`tools/aisa/`、`tools/PARTNERS.md` 與 `SETUP.md` 的夥伴段落 | 政策性不引用，依 2026-10-24 的做法 |
+| README 徽章檢查（workflow、腳本、測試） | 不適用；本 fork 的 README 沒有那三個上游行銷徽章 |
+
+本線先前保留的舊措辭（工具表的「Best For」與排名式建議）與上游新寫法衝突時取上游。`tools/REGISTRY.md` 移除指向本線沒有的指南的列。
+
+**open PR（#1062–#1279）**：廠商整合指南與目錄投稿類，政策性不引用。產品內容與工具修正類（#1063、#1192、#1211、#1212、#1215、#1221、#1224、#1228、#1229、#1232、#1234、#1240、#1243、#1249、#1250、#1252、#1256、#1257、#1259–#1263、#1266、#1271、#1272、#1275、#1276、#1279 等）依既有門檻等上游合併，經 commit 軸抵達。#1247 是贊助商公告，不引用。
+
+**issue（#1058–#1268）**：已關閉的都由本輪 commit 處理。開啟的 #1227（職務信箱規則矛盾）由 #1228／#1257 處理，#1255 由 #1256 處理，跟隨上游；#1214、#1218 是新 skill 請求、#1268 是目錄投稿，無需動作。
+
+水位：commit `8fd2fca` → `52e78c7`，PR `1061` → `1279`，issue `1057` → `1268`。

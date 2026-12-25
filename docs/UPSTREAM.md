@@ -78,3 +78,7 @@ README 衝突的解法：上游新英文產品說明翻進 `README.md`，並同�
 ## 2026-11-10：commit `88c79f6` → `7c18794`、PR #930–#953、issue #925–#954
 
 三方套用 59 個 commit（103 個檔案，排除 5 個本 fork 自有或依政策不收的檔案；2 檔手動解衝突）。採用 #886、#914、#925、#926、#927、#945、#950、#952、#953 與 Post Bridge 整合指南；依政策略過 #942（Livestorm 上架為 Skill Partner）；README 只同步技能目錄表。open PR：#939、#940、#941、#943、#944、#946、#947、#949 政策性不引用（特定廠商服務的整合卡片或 CLI），#951 等上游合併。issue：#948 屬實但在產品 skill 內，延後跟隨上游；#954 是上游維護者自己的 trigger eval 後續追蹤，跟隨上游。逐項理由、`reviewed_partials` 更新與 45 筆 finding 審閱見 [`DECISIONS.md`](DECISIONS.md) 同日條目。
+
+## 2026-12-25：commit `8fd2fca` → `52e78c7`、PR #1062–#1279、issue #1058–#1268
+
+三方套用 213 個 commit。廠商整合卡片與夥伴段落依政策不引用，open PR 等上游合併。逐項理由見 `docs/DECISIONS.md` 2026-12-25 條目。

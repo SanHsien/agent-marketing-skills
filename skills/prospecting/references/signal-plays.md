@@ -48,7 +48,7 @@ A signal decays. Act inside these windows or downgrade it:
 | Funding announcement | 30–60 days | Old news; don't congratulate on it |
 | Tech install or removal | 30 days | Decision done |
 
-Record the signal date on every lead. A lead sheet without signal dates can't be prioritized.
+Record the signal date on every lead, as a field rather than a note. A lead sheet without signal dates can't be prioritized. For the full set of variables a signal lead carries, and how to test a signal against a control arm, see [signal-testing.md](signal-testing.md).
 
 ## From signal to play
 

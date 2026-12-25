@@ -11,6 +11,13 @@ adopt/skip reasoning is recorded in [`docs/DECISIONS.md`](docs/DECISIONS.md).
 
 ---
 
+## 2026-12-25
+
+### Synced
+
+- **Upstream synced to `52e78c7` (2.14.65; 213 commits).** Product skills updated throughout, `teardown.mjs` gains SSRF and size-limit guards, and the clay, exa and google-ads CLIs are fixed. Vendor integration cards are left out by policy.
+- CodeQL action updated to 4.39.7.
+
 ## 2026-11-10
 
 ### Sync

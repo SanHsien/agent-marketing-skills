@@ -1,11 +1,11 @@
 # 路線圖
 
 > 本 repo 後續工作的單一真相源。做完一項，就在同一個 commit 刪掉那一列；新工作只加在這裡。
-> 本輪現況更新於 2026-11-25，起始 HEAD `5837ec006fa3b5041a606fa08a29b68c55fb5d9b`；上游審查至 `8fd2fcade2fd6629026e9dfe6d133b55b36968b9`。下文 GitHub CI／告警數字仍是標明日期的歷史快照。
+> 本輪現況更新於 2026-12-25；上游審查至 `52e78c716af775e50b80f72025413872aa0b09b5`、PR #1279、issue #1268。下文 GitHub CI／告警數字是標明日期的歷史快照。
 
 ## 現況
 
-2026-11-25：已完成 236 個 commit、63 筆 PR、40 筆 issue、59 個分支的決策清冊；本地 Python 3.13／SkillSpector 釘版環境已恢復，採用 22 組 CLI 修正、驗證工具與 Livestorm 名稱修正，產品 skill 與 2.14.28 版本同步依條件暫緩。完整 Windows gate exit 0（53 skill 安全掃描無新增 finding），已審 baseline 推至上述 SHA、PR #1061、issue #1057，並保存 59 個分支 head、25 個 open PR 監看。逐項來源、理由與前後測試見 `docs/DECISIONS.md` 同日條目。修正已提交 `843cb9d2ae9845aa29353260c12011fbb51f2ee4`；本輪只提交目前分支，不推送。
+2026-12-25：上游 213 筆 commit 已整批同步到 2.14.65，11-25 暫緩的產品 skill 內容一併帶入；廠商整合卡片依政策不引用。理由見 `docs/DECISIONS.md` 同日條目。
 
 本 repo 是行銷 Agent Skills 與零依賴 Node.js CLI 的 Windows 維護線，CLI 契約測試模擬網路，不以真實 API 作 CI（`AGENTS.md`〈專案定位〉、〈技術與資料流〉）。2026-10-29 快照 open PR、安全告警均為 0，CI、CodeQL、Dependency freshness、Upstream check 最近結果為 success；Regression Tests、Release、Sync Skills 與 Validate Agent Skill 因上游 repo 閘門 skipped，issue 因停用而未查到（2026-10-29 `gh` 查詢，`67905a4dc762`）。產品技能清單目前收錄 53 個，中英入口改以清單導向呈現，宿主觸發只驗過 Claude Code 的 `product-marketing` 與 `copywriting` 兩個 skill（2026-11-08，`docs/host-acceptance/2026-11-08-claude-code.md`）；其餘 skill、其他宿主與真實 API 使用不在既有驗收範圍（深掃上游審查報告，2026-10-28；`README.md`、`README.en.md`；`REVIEW.md:83-90`）。
 
@@ -13,8 +13,6 @@
 
 | 項目 | 為什麼 | 驗收方式 | 建議執行者 | 證據 |
 | --- | --- | --- | --- | --- |
-| 依逐項條件接續產品 skill 與工具表同步 | 2026-11-25 已審但未採的 P/F/V 項目，含 #961 的安裝誤判、#1017 的 #948 修正與 #1049 的工具說明；產品仍是原版，不是上游 closed 就算本線已修 | 以目前 fork 的舊內容重現各情境失敗；核對當日官方事實、REGISTRY 連結與夥伴略過政策；套用後重審變動 skill 的精準 finding／partial 雜湊，完整 Windows gate exit 0 才更新產品版本 | Codex | `docs/DECISIONS.md` 2026-11-25 的 P/F/V 與逐項清冊 |
-| commit 軸推進到含 23 筆已合併 monitored PR 的上游 main | 2026-12-19 快照確認 #989、#1020、#1021、#1022、#1025、#1026、#1027、#1028、#1031、#1032、#1033、#1034、#1035、#1036、#1037、#1038、#1039、#1040、#1043、#1044、#1058、#1059、#1060 已合併，含 #1031 金額解析、#1032 exa false flags；這次只結案監看，尚未採用 | 依既有 commit 軸流程，從 `8fd2fcade2fd6629026e9dfe6d133b55b36968b9` 增量審查至涵蓋這些合併的 main，逐檔分類並保留 fork 文件、Windows gate 與夥伴略過政策；每個擬採用項先以 fork 舊內容跑無網路失敗測試，再套用並通過同一測試（CLI mock 網路；產品內容用離線契約），尤其驗證 #1031 誤解析金額與 #1032 false flags；完整 Windows gate exit 0 後才推進 commit 水位 | Codex | `docs/DECISIONS.md` 2026-12-19 逐筆裁決；baseline commit 水位未變 |
 
 ## 中期：等條件成立再做
 
