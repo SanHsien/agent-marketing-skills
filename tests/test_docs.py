@@ -72,7 +72,7 @@ def test_fresh_clone_docs_install_the_pinned_security_scanner() -> None:
 def test_security_scanner_pin_supports_configurable_resource_budgets() -> None:
     requirement = (
         "skillspector @ git+https://github.com/SanHsien/SkillSpector.git@"
-        "350e638f316a6fcee8d90f8c3cd296e2d932cda3"
+        "51e055b6b75a63aa775924d25c9e7e860761caca"
     )
     assert requirement in (ROOT / "requirements-security.txt").read_text(
         encoding="utf-8"
