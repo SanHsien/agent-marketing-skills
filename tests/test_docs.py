@@ -235,14 +235,15 @@ def test_livestorm_relevant_skills_are_installed_product_names() -> None:
 
 
 def test_canonical_gate_runs_the_node_cli_contract_tests_ci_runs() -> None:
-    """The Windows gate was green while the `test (node CLI contracts)` job was red.
+    """The Windows gate was once green while a separate node CLI contract job was red.
 
     Six contract tests failed on main for exactly that reason: `dev_check.ps1` only ran
     `node --check`, so nothing a maintainer ran locally executed them.
     """
     ci = (ROOT / ".github" / "workflows" / "ci.yml").read_text(encoding="utf-8")
     dev_check = (ROOT / "tools" / "dev_check.ps1").read_text(encoding="utf-8")
-    assert "node --test" in ci
+    assert "tools/dev_check.ps1" in ci
+    assert "ubuntu" not in ci  # Windows only, docs/DECISIONS.md 2026-12-26
     assert "--test" in dev_check
     assert "tests\\clis" in dev_check and "tests\\assets" in dev_check
     assert "*.test.cjs" in dev_check
@@ -259,7 +260,7 @@ def test_every_maintained_python_tool_is_compiled_and_linted_by_ci_and_dev_check
     """A new `tools/*.py` must join both gate lists, or one of them silently skips it.
 
     `stage_scan_input.py` was in `dev_check.ps1`'s compile and ruff steps but not in
-    `ci.yml`'s, so the Python 3.9-3.14 matrix never linted it.
+    `ci.yml`'s, so the Python version matrix never linted it.
     """
     ci = (ROOT / ".github" / "workflows" / "ci.yml").read_text(encoding="utf-8")
     dev_check = (ROOT / "tools" / "dev_check.ps1").read_text(encoding="utf-8")

@@ -1147,3 +1147,9 @@ commit 軸實查無新提交（`e85f3cb` 仍是上游 `main` 頭）。`#896` 在
 上游開啟中的整理：加快測試、移除誤提交的 `.pyc`、小幅整理 `sync-partners.mjs` 與 `buffer.js`，沒有改 skill 內容。上游合併後由 commit 審查接手。
 
 水位：PR `1279` → `1280`；commit、issue 不變；登記分支 `fix/slop-sweep`。
+
+## 2026-12-26：CI 只在 Windows 跑
+
+維護者只使用 Windows（2026-12-22 決定不維護 macOS 與 Linux）。測試改在 Windows 跑最低版 Python 3.9 與最新版 3.14，另由 3.13 跑完整閘門；獨立的 Node 契約測試 job 已移除，閘門本來就會跑同一批。2026-11-05 釘 `ubuntu-24.04` 的決定因此作廢。
+
+**重審條件**：要在 Linux 或 macOS 上實際使用時。

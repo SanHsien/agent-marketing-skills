@@ -17,14 +17,13 @@ concurrency:
 jobs:
   test:
     name: test (py${{ matrix.python-version }})
-    # setup-python has no Python 3.9 build for Ubuntu 26.04 (ubuntu-latest), so 3.9 is pinned to 24.04;
-    # re-evaluate when the ubuntu-24.04 runner is retired or stops supporting 3.9.
-    runs-on: ${{ matrix.python-version == '3.9' && 'ubuntu-24.04' || 'ubuntu-latest' }}
+    # Fork: Windows only, on the lowest and newest supported Python.
+    runs-on: windows-latest
     timeout-minutes: 15
     strategy:
       fail-fast: false
       matrix:
-        python-version: ["3.9", "3.10", "3.11", "3.12", "3.13", "3.14"]
+        python-version: ["3.9", "3.14"]
     env:
       PYTHONUTF8: "1"
       PYTHONIOENCODING: "utf-8"
@@ -74,38 +73,8 @@ jobs:
       - name: Validate skills
         run: python tools/validate_skills.py
 
-      - name: Node syntax check
-        run: |
-          shopt -s nullglob
-          files=(tools/clis/*.js)
-          if [ ${#files[@]} -eq 0 ]; then
-            echo "No CLI scripts found"
-            exit 1
-          fi
-          for file in "${files[@]}"; do
-            node --check "$file"
-          done
-
       - name: Check Markdown links
         run: python tools/check_links.py
-
-  test-node:
-    name: test (node CLI contracts)
-    runs-on: ubuntu-latest
-    timeout-minutes: 15
-    steps:
-      - name: Check out source
-        uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
-        with:
-          persist-credentials: false
-
-      - name: Set up Node
-        uses: actions/setup-node@820762786026740c76f36085b0efc47a31fe5020 # v7.0.0
-        with:
-          node-version: "22"
-
-      - name: Run CLI and asset contract tests
-        run: node --test tests/clis/*.test.cjs tests/assets/*.test.cjs
 
   test-windows:
     name: test (windows / py3.13)

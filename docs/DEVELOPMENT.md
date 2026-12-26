@@ -32,8 +32,8 @@ $env:PYTHONUTF8 = "1"
 pwsh -NoProfile -File tools\dev_check.ps1
 ```
 
-先決條件：Python 3.13、Node.js 18+、PowerShell 7。一般測試另在 Ubuntu
-覆蓋 Python 3.9–3.14；Windows canonical security gate 固定 Python 3.13，因目前
+先決條件：Python 3.13、Node.js 18+、PowerShell 7。一般測試在 Windows
+覆蓋 Python 3.9 與 3.14；Windows canonical security gate 固定 Python 3.13，因目前
 `yara-python` 尚無 Python 3.14 的 Windows wheel。
 
 只驗證產品入口是否齊全時，確認：
@@ -67,7 +67,7 @@ skill 在 Windows runner 上完成 bytecode/supply-chain accounting 所需的可
 頂層 `partial` 是 nonfatal `reference_unresolved`，且 ledger 與 reference source-line
 key set 必須完全對應；更新 SkillSpector pin 時須重新審查並同步 expected analyzer set。
 
-CI 在 Ubuntu 跑 3.9–3.14，並加一個 Windows Python 3.13 job 跑完整 canonical gate。推 `main` 前先跑本機 gate。
+CI 只在 Windows 跑：3.9 與 3.14 跑測試，3.13 跑完整 canonical gate。推 `main` 前先跑本機 gate。
 
 ## 工具設定
 

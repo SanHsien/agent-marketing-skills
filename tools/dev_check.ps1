@@ -87,9 +87,8 @@ foreach ($cli in $cliFiles) {
     }
 }
 
-# The same files ci.yml's `test-node` job runs (`node --test tests/clis/*.test.cjs
-# tests/assets/*.test.cjs`); without this step a CLI contract could fail in CI while this
-# canonical gate stayed green. The test files mock every network call and launch nothing.
+# `node --test tests/clis/*.test.cjs tests/assets/*.test.cjs`; CI runs them only through
+# this gate. The test files mock every network call and launch nothing.
 $nodeTestFiles = @(
     Get-ChildItem -LiteralPath (Join-Path $repoRoot "tests\clis") -Filter "*.test.cjs" -File
     Get-ChildItem -LiteralPath (Join-Path $repoRoot "tests\assets") -Filter "*.test.cjs" -File
