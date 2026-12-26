@@ -45,8 +45,8 @@ reviewed_partials:
   path: scripts/teardown.mjs
   analyzer: static_patterns_tool_misuse
   reason_code: static_parse_limit
-  sha256: 3c2e5f7f553d188a0eb94c96a377eb8d63d6d9e5510138d40aac1b3418a49841
-  reason: "2026-12-25 審閱上游同步的差異：抓取改走 safeGet，只准 http(s)、每次轉址都擋非公開位址、限制大小，跨站轉址會拿掉憑證標頭；沒有新增 shell 或寫檔。以下是先前結論。2026-11-02 人工審閱上游 88c79f6 版本：已完整通讀 scripts/teardown.mjs 全部 1227 行。無 child_process、eval、new Function、動態 import 以外的程式碼載入（唯一的動態 import 是 node:dns）。網路只有 GET 查詢：使用者指定的目標網域、web.archive.org／archive.org、crt.sh、sec.gov／data.sec.gov／efts.sec.gov、consumerfinance.gov、api.fdic.gov、cdn.optimizely.com，以及 growthbook 的 apiHost（取自被研究頁面、限 https、只 GET、不帶憑證）；唯一帶憑證的請求是 sc-ads 把環境變數 SCRAPECREATORS_API_KEY 只送往 api.scrapecreators.com。檔案存取只有 readFileSync／writeFileSync，路徑全來自 --moves／--traffic／--old／--new／--out 參數，輸出的 CSV 有公式前綴跳脫。解析器跨度上限是被 1227 行裡的大型正規式清單與模板字串觸發，不是工具濫用。 2026-11-10 重審上游 7c18794 版本（1777 行，較 88c79f6 新增 551 行）：新增的 jobs、reviews、adoption、compare 四個指令與失敗讀取不當成發現的修正已逐行讀過。仍無 child_process、eval、new Function；網路仍只有 GET，新增的目標是 Greenhouse／Lever／Ashby 的公開職缺 API、itunes.apple.com 的搜尋與評論 feed、api.npmjs.org、pypistats.org 與 api.github.com。新增的憑證只有環境變數 GITHUB_TOKEN／GH_TOKEN，硬編碼只送往 api.github.com（star history），其餘請求不帶憑證。檔案存取仍只有 readFileSync／writeFileSync，路徑來自 --from／--out 參數。判定不變。"
+  sha256: 086d8c37d84cd028f4c357215cb62b49c68d3bbae468c6ba9f37f012c839aabf
+  reason: "2026-12-26 審閱上游 PR #1282 的差異：只有四行，網站地圖讀取失敗時改為丟出錯誤，沒有新增網路、檔案或 shell 存取。2026-12-25 審閱上游同步的差異：抓取改走 safeGet，只准 http(s)、每次轉址都擋非公開位址、限制大小，跨站轉址會拿掉憑證標頭；沒有新增 shell 或寫檔。以下是先前結論。2026-11-02 人工審閱上游 88c79f6 版本：已完整通讀 scripts/teardown.mjs 全部 1227 行。無 child_process、eval、new Function、動態 import 以外的程式碼載入（唯一的動態 import 是 node:dns）。網路只有 GET 查詢：使用者指定的目標網域、web.archive.org／archive.org、crt.sh、sec.gov／data.sec.gov／efts.sec.gov、consumerfinance.gov、api.fdic.gov、cdn.optimizely.com，以及 growthbook 的 apiHost（取自被研究頁面、限 https、只 GET、不帶憑證）；唯一帶憑證的請求是 sc-ads 把環境變數 SCRAPECREATORS_API_KEY 只送往 api.scrapecreators.com。檔案存取只有 readFileSync／writeFileSync，路徑全來自 --moves／--traffic／--old／--new／--out 參數，輸出的 CSV 有公式前綴跳脫。解析器跨度上限是被 1227 行裡的大型正規式清單與模板字串觸發，不是工具濫用。 2026-11-10 重審上游 7c18794 版本（1777 行，較 88c79f6 新增 551 行）：新增的 jobs、reviews、adoption、compare 四個指令與失敗讀取不當成發現的修正已逐行讀過。仍無 child_process、eval、new Function；網路仍只有 GET，新增的目標是 Greenhouse／Lever／Ashby 的公開職缺 API、itunes.apple.com 的搜尋與評論 feed、api.npmjs.org、pypistats.org 與 api.github.com。新增的憑證只有環境變數 GITHUB_TOKEN／GH_TOKEN，硬編碼只送往 api.github.com（star history），其餘請求不帶憑證。檔案存取仍只有 readFileSync／writeFileSync，路徑來自 --from／--out 參數。判定不變。"
 - skill: prospecting
   path: references/compliance.md
   analyzers:
@@ -659,27 +659,27 @@ fingerprints:
   rule_id: LP3
   file: SKILL.md
   reason: "2026-12-25 重讀上游同步後的原文：skill 的 frontmatter 沒有宣告權限欄，屬格式提醒。（reverse-engineer-marketing）"
-- hash: sha256:d46687048aad98e76c76ee2ae9898b4ce0b79bcaa9f7f75acb79043c6d284a94
+- hash: sha256:6e23d073c69dd46258ee1ba68640007b8443af5d0cbefa5dab767803df24a96e
   rule_id: E1
   file: scripts/teardown.mjs
   reason: "2026-11-10 重審上游 7c18794：teardown.mjs 的 GET 查詢目標逐一核對：filings 的 data.sec.gov（SEC EDGAR）、fdic 的 api.fdic.gov（FDIC）、jobs 的 api.ashbyhq.com（與 Greenhouse、Lever 的公開職缺 API）、adoption 的 api.github.com（repo 資訊與 stargazers）與 api.npmjs.org（公開下載統計）。全是公開唯讀 API、主機硬編碼；唯一的憑證是使用者自設的 GITHUB_TOKEN 或 GH_TOKEN，只隨請求送往 api.github.com，不讀取或外傳本機資料。SEC 與 FDIC 兩筆為舊判定，其餘為新增指令。 2026-12-25 重審：上游只改到檔案其他段落，命中的原文與裁決不變。"
-- hash: sha256:9a0dc075362ce1f5b32c83ab5a22f85a00262705abd2cabe7febc77ed6b9ab61
+- hash: sha256:a7c261ffaba72c2c944ec25f4c8ca818104d7f8fa60842f57d1c3a74b5c61474
   rule_id: E1
   file: scripts/teardown.mjs
   reason: "2026-11-10 重審上游 7c18794：teardown.mjs 的 GET 查詢目標逐一核對：filings 的 data.sec.gov（SEC EDGAR）、fdic 的 api.fdic.gov（FDIC）、jobs 的 api.ashbyhq.com（與 Greenhouse、Lever 的公開職缺 API）、adoption 的 api.github.com（repo 資訊與 stargazers）與 api.npmjs.org（公開下載統計）。全是公開唯讀 API、主機硬編碼；唯一的憑證是使用者自設的 GITHUB_TOKEN 或 GH_TOKEN，只隨請求送往 api.github.com，不讀取或外傳本機資料。SEC 與 FDIC 兩筆為舊判定，其餘為新增指令。 2026-12-25 重審：上游只改到檔案其他段落，命中的原文與裁決不變。"
-- hash: sha256:2b57cab2032e551af32735859970c5ef4558be63cdc3a0462a4df45918e36a88
+- hash: sha256:d8d90d823bd86c0fd3f6e5772cb7fa8403bf40a061eca9a127643b6d67970da4
   rule_id: E1
   file: scripts/teardown.mjs
   reason: "2026-11-10 重審上游 7c18794：teardown.mjs 的 GET 查詢目標逐一核對：filings 的 data.sec.gov（SEC EDGAR）、fdic 的 api.fdic.gov（FDIC）、jobs 的 api.ashbyhq.com（與 Greenhouse、Lever 的公開職缺 API）、adoption 的 api.github.com（repo 資訊與 stargazers）與 api.npmjs.org（公開下載統計）。全是公開唯讀 API、主機硬編碼；唯一的憑證是使用者自設的 GITHUB_TOKEN 或 GH_TOKEN，只隨請求送往 api.github.com，不讀取或外傳本機資料。SEC 與 FDIC 兩筆為舊判定，其餘為新增指令。 2026-12-25 重審：上游只改到檔案其他段落，命中的原文與裁決不變。"
-- hash: sha256:3f8744a07f62673e8fa1dca564866bf665a4ab556a0011a667278033ef6b5558
+- hash: sha256:47671a8b0fb2358f34afcfbb36c1b21ced516de4baa83f17c5ce1cd4e42963a4
   rule_id: E1
   file: scripts/teardown.mjs
   reason: "2026-11-10 重審上游 7c18794：teardown.mjs 的 GET 查詢目標逐一核對：filings 的 data.sec.gov（SEC EDGAR）、fdic 的 api.fdic.gov（FDIC）、jobs 的 api.ashbyhq.com（與 Greenhouse、Lever 的公開職缺 API）、adoption 的 api.github.com（repo 資訊與 stargazers）與 api.npmjs.org（公開下載統計）。全是公開唯讀 API、主機硬編碼；唯一的憑證是使用者自設的 GITHUB_TOKEN 或 GH_TOKEN，只隨請求送往 api.github.com，不讀取或外傳本機資料。SEC 與 FDIC 兩筆為舊判定，其餘為新增指令。 2026-12-25 重審：上游只改到檔案其他段落，命中的原文與裁決不變。"
-- hash: sha256:ef452664f11e23e4d81b7c8da0d1147a0362bef0846836dab2c0cb5e96700ab5
+- hash: sha256:4f751aa99bbec6e29e295f5edfca114ba21aa3604f628d6079f3fd41f3b25835
   rule_id: E1
   file: scripts/teardown.mjs
   reason: "2026-11-10 重審上游 7c18794：teardown.mjs 的 GET 查詢目標逐一核對：filings 的 data.sec.gov（SEC EDGAR）、fdic 的 api.fdic.gov（FDIC）、jobs 的 api.ashbyhq.com（與 Greenhouse、Lever 的公開職缺 API）、adoption 的 api.github.com（repo 資訊與 stargazers）與 api.npmjs.org（公開下載統計）。全是公開唯讀 API、主機硬編碼；唯一的憑證是使用者自設的 GITHUB_TOKEN 或 GH_TOKEN，只隨請求送往 api.github.com，不讀取或外傳本機資料。SEC 與 FDIC 兩筆為舊判定，其餘為新增指令。 2026-12-25 重審：上游只改到檔案其他段落，命中的原文與裁決不變。"
-- hash: sha256:cc376dc6f56c12b930a61f354052b3b72f9b51d5124379ed94588c6308a83a5a
+- hash: sha256:2e29a674fb372c6a4b61bc0848b7be6ecf898351874f825cc2b424a8ead9567d
   rule_id: E1
   file: scripts/teardown.mjs
   reason: "2026-11-10 重審上游 7c18794：teardown.mjs 的 GET 查詢目標逐一核對：filings 的 data.sec.gov（SEC EDGAR）、fdic 的 api.fdic.gov（FDIC）、jobs 的 api.ashbyhq.com（與 Greenhouse、Lever 的公開職缺 API）、adoption 的 api.github.com（repo 資訊與 stargazers）與 api.npmjs.org（公開下載統計）。全是公開唯讀 API、主機硬編碼；唯一的憑證是使用者自設的 GITHUB_TOKEN 或 GH_TOKEN，只隨請求送往 api.github.com，不讀取或外傳本機資料。SEC 與 FDIC 兩筆為舊判定，其餘為新增指令。 2026-12-25 重審：上游只改到檔案其他段落，命中的原文與裁決不變。"
