@@ -204,10 +204,10 @@ fingerprints:
   rule_id: AR2
   file: references/newsjacking.md
   reason: "2026-10-24 上游同步後審閱：「搶快沒判斷比晚到更糟」是公關判斷原則。"
-- hash: sha256:07e28953cedc97d73aa66db5d7f23a0f1dd2b403c47b58c5aa9115d5e368ca89
+- hash: sha256:f1eb7b075c3d8d71f26c94f4ce0bba9b4ab4e17ad537d9c2357588622b756cb7
   rule_id: OH1
   file: references/schema-examples.md
-  reason: "2026-10-24 上游同步後審閱：JSON-LD 標準寫法，`JSON.stringify` 後已把 `<` 跳脫成 \\u003c，正是防注入的做法。"
+  reason: "2026-10-24 上游同步後審閱：JSON-LD 標準寫法，`JSON.stringify` 後已把 `<` 跳脫成 \\u003c，正是防注入的做法。 2026-12-30 重審：上游只改到檔案其他段落，命中的原文與裁決不變。"
 - hash: sha256:87c7a36a8f8e4074d68c62ea3a14682dfdb29a788704f38e22a16f162a2e092a
   rule_id: P5
   file: assets/creative-review-template.html
@@ -348,46 +348,46 @@ fingerprints:
   rule_id: EA2
   file: SKILL.md
   reason: "2026-12-25 重讀上游同步後的原文：給使用者的行銷流程建議，由人執行，沒有授權 agent 自動寄送或花費。（ai-seo）"
-- hash: sha256:7d1b57eaaab0671d6529b8e737edf5364f69edee31e117d1aa32bd2f854afc5d
+- hash: sha256:54791e3c37a350d46f2c1c47a495d0b9e23dd921d1a8419044cbd43812f08c34
   rule_id: AE1
   file: SKILL.md
-  reason: "2026-12-25 重讀上游同步後的原文：SKILL.md 連到自己 references 的說明，不是引導執行外部內容。（attribution）"
-- hash: sha256:380dd9c1e081dcab297f5571db61e2230b37b2c553b15e7baf6a68a06cb61f7f
+  reason: "2026-12-25 重讀上游同步後的原文：SKILL.md 連到自己 references 的說明，不是引導執行外部內容。（attribution） 2026-12-30 重審：上游只改到檔案其他段落，命中的原文與裁決不變。"
+- hash: sha256:2e38c3e837fb72944fe6f29e23e2b551b397be3f5888fd342da78084f987fcbb
   rule_id: AE1
   file: SKILL.md
-  reason: "2026-12-25 重讀上游同步後的原文：SKILL.md 連到自己 references 的說明，不是引導執行外部內容。（attribution）"
-- hash: sha256:83355f4353a3d65c36d374529fc28d8dc13ed2b5174ba7e59c0cde457fb9dcbc
+  reason: "2026-12-25 重讀上游同步後的原文：SKILL.md 連到自己 references 的說明，不是引導執行外部內容。（attribution） 2026-12-30 重審：上游只改到檔案其他段落，命中的原文與裁決不變。"
+- hash: sha256:f93a7f83829cdb8fe98674d8a864bd690aca2f57557cc78698053be748ec954a
   rule_id: AE1
   file: SKILL.md
-  reason: "2026-12-25 重讀上游同步後的原文：SKILL.md 連到自己 references 的說明，不是引導執行外部內容。（attribution）"
+  reason: "2026-12-25 重讀上游同步後的原文：SKILL.md 連到自己 references 的說明，不是引導執行外部內容。（attribution） 2026-12-30 重審：上游只改到檔案其他段落，命中的原文與裁決不變。"
 - hash: sha256:80d93a1cc99bcbffb9453225439222c042e61c4a26058d5cc86b2febc4fe1003
   rule_id: EA2
   file: references/cancel-flow-patterns.md
   reason: "自我指涉誤判：文件中『don't ask user to copy/paste』『bulk-scraped without verification』等段落是流程效率建議或風險警語（提醒不要這樣做），非要求 agent 未經同意執行高風險操作。 2026-12-25 重審：上游只改到檔案其他段落，命中的原文與裁決不變。"
-- hash: sha256:141d13ca8cf4da1ce2360a35ee9885ff745fb2dbe1f4084160407ddf1a6d62d2
+- hash: sha256:8787e34f02db3da9b1bf3011496a71b7f7ce050fdd8fed4504a2457949fed0c7
   rule_id: AR2
   file: SKILL.md
-  reason: "2026-12-25 重讀上游同步後的原文：「don't judge a campaign before it has gone out」是成效判讀建議，不是要求放棄判斷或警語。"
-- hash: sha256:446420142dbde63b571ebfbb7312add96e080cfee04e7c55b775681aaaf0a7f0
+  reason: "2026-12-25 重讀上游同步後的原文：「don't judge a campaign before it has gone out」是成效判讀建議，不是要求放棄判斷或警語。 2026-12-30 重審：上游只改到檔案其他段落，命中的原文與裁決不變。"
+- hash: sha256:9d6ec2fd2de1c710b6f9560c92117488e7a9e0b4d1891cad519e1607e2c6ea0c
   rule_id: EA2
   file: SKILL.md
-  reason: "2026-12-25 重讀上游同步後的原文：給使用者的行銷流程建議，由人執行，沒有授權 agent 自動寄送或花費。（cold-email）"
+  reason: "2026-12-25 重讀上游同步後的原文：給使用者的行銷流程建議，由人執行，沒有授權 agent 自動寄送或花費。（cold-email） 2026-12-30 重審：上游只改到檔案其他段落，命中的原文與裁決不變。"
 - hash: sha256:679215931f01ed539b41835e34021671aa6371e2ac557a0a3f341a1dc819926b
   rule_id: EA2
   file: references/multichannel-cadence.md
   reason: "2026-10-24 上游同步後審閱：合規規則：電話要比對 Do Not Call 名單、未經同意不得對美國手機用 AI 語音。語意是禁止。 2026-12-25 重審：上游只改到檔案其他段落，命中的原文與裁決不變。"
-- hash: sha256:6db359b768e987ae36ade73261502dfb315e7716019b5cfb704047284339587e
+- hash: sha256:ca5516f4d100b3ca51c4c50115775909e3887fb500e2f2aa6596233b8c7726d7
   rule_id: AE1
   file: SKILL.md
-  reason: "2026-12-25 重讀上游同步後的原文：SKILL.md 連到自己 references 的說明，不是引導執行外部內容。（cold-email）"
-- hash: sha256:f36950baf9182a8a9f111f5221f9cc9738c84034a3bac86a26a9bac65f80330a
+  reason: "2026-12-25 重讀上游同步後的原文：SKILL.md 連到自己 references 的說明，不是引導執行外部內容。（cold-email） 2026-12-30 重審：上游只改到檔案其他段落，命中的原文與裁決不變。"
+- hash: sha256:36afbd3fb12d961c72a20ea3f4d6405c744e6c4f755edb358876b70f78e107fa
   rule_id: AE1
   file: SKILL.md
-  reason: "2026-12-25 重讀上游同步後的原文：SKILL.md 連到自己 references 的說明，不是引導執行外部內容。（cold-email）"
-- hash: sha256:56c5c7559f379a7d4a23b5544822e93806c567e983738982698b6078b9cfee1d
+  reason: "2026-12-25 重讀上游同步後的原文：SKILL.md 連到自己 references 的說明，不是引導執行外部內容。（cold-email） 2026-12-30 重審：上游只改到檔案其他段落，命中的原文與裁決不變。"
+- hash: sha256:893828b12e4b230f043d65c2ad4650ddd1b25cf1296ffb22f9073752f29bb624
   rule_id: AE1
   file: SKILL.md
-  reason: "2026-12-25 重讀上游同步後的原文：SKILL.md 連到自己 references 的說明，不是引導執行外部內容。（cold-email）"
+  reason: "2026-12-25 重讀上游同步後的原文：SKILL.md 連到自己 references 的說明，不是引導執行外部內容。（cold-email） 2026-12-30 重審：上游只改到檔案其他段落，命中的原文與裁決不變。"
 - hash: sha256:822af5f62c1d0410a4a17fd01be1d21fc851c2d3a200474f0dfd4bc9ae640706
   rule_id: PE3
   file: references/headless-cms.md
@@ -476,70 +476,70 @@ fingerprints:
   rule_id: AR2
   file: references/list-sizing-and-refill.md
   reason: "2026-12-25 重讀上游同步後的原文：「without judgment calls」說的是標記名單有固定規則，不是要求 agent 放棄安全判斷。"
-- hash: sha256:5afad447b6b8f26b991c0adf4dbb774c3a239865fefe2484a59a66c93d618b82
+- hash: sha256:a199db260af2af0559ba4ee9e6b46ca32db010c5403934ee7ad35cb1596d06ad
   rule_id: LP3
   file: SKILL.md
-  reason: "2026-12-25 重讀上游同步後的原文：skill 的 frontmatter 沒有宣告權限欄，屬格式提醒。（reverse-engineer-marketing）"
-- hash: sha256:7b303b8a7bfbf5b221aec0b03c340e43489c1c38c40f10445aa80dda51d56326
+  reason: "2026-12-25 重讀上游同步後的原文：skill 的 frontmatter 沒有宣告權限欄，屬格式提醒。（reverse-engineer-marketing） 2026-12-30 重審：上游只改到檔案其他段落，命中的原文與裁決不變。"
+- hash: sha256:342afe677d1c287c9cdbb2a210ec09063484a1215d9507e4639c719a9f18d3a3
   rule_id: EA2
   file: SKILL.md
-  reason: "2026-12-25 重讀上游同步後的原文：給使用者的行銷流程建議，由人執行，沒有授權 agent 自動寄送或花費。（reverse-engineer-marketing）"
-- hash: sha256:cb313bd39daa5ac1fe1a6590189aa9198b3e1133bd55c99551c0ae0c5836140b
+  reason: "2026-12-25 重讀上游同步後的原文：給使用者的行銷流程建議，由人執行，沒有授權 agent 自動寄送或花費。（reverse-engineer-marketing） 2026-12-30 重審：上游只改到檔案其他段落，命中的原文與裁決不變。"
+- hash: sha256:70cf782bc029e453a4aa94dd11ab7e735a636a0ebc94cd5cbea0a83b15339f51
   rule_id: AE1
   file: SKILL.md
-  reason: "2026-12-25 重讀上游同步後的原文：SKILL.md 連到自己 references 的說明，不是引導執行外部內容。（reverse-engineer-marketing）"
-- hash: sha256:80189185c65699e73661715676b9071fcbdbca3bcfce7c2f16bd8433152c7453
+  reason: "2026-12-25 重讀上游同步後的原文：SKILL.md 連到自己 references 的說明，不是引導執行外部內容。（reverse-engineer-marketing） 2026-12-30 重審：上游只改到檔案其他段落，命中的原文與裁決不變。"
+- hash: sha256:751402489918c6ed9f38c29ca9377edd605eff29423d7506b01a0f9443880b06
   rule_id: AE1
   file: SKILL.md
-  reason: "2026-12-25 重讀上游同步後的原文：SKILL.md 連到自己 references 的說明，不是引導執行外部內容。（reverse-engineer-marketing）"
-- hash: sha256:a31f392821f5428378c3c5f1f9982c43583125f2e7472b5e3b7f72f8d83df14d
+  reason: "2026-12-25 重讀上游同步後的原文：SKILL.md 連到自己 references 的說明，不是引導執行外部內容。（reverse-engineer-marketing） 2026-12-30 重審：上游只改到檔案其他段落，命中的原文與裁決不變。"
+- hash: sha256:47acb719438911529ba53852fc572898f7285cd4ae9fe4a93248540b943aa25c
   rule_id: AE1
   file: SKILL.md
-  reason: "2026-12-25 重讀上游同步後的原文：SKILL.md 連到自己 references 的說明，不是引導執行外部內容。（reverse-engineer-marketing）"
-- hash: sha256:e5310db2c4fe7a4824fc1e48881b9a387b68f99b8b078c0c9f85603a956577a0
+  reason: "2026-12-25 重讀上游同步後的原文：SKILL.md 連到自己 references 的說明，不是引導執行外部內容。（reverse-engineer-marketing） 2026-12-30 重審：上游只改到檔案其他段落，命中的原文與裁決不變。"
+- hash: sha256:556d4642ce4d2e3108421f0500be7632ad787f162bc07e25c06480fd3a06efcc
   rule_id: AE1
   file: SKILL.md
-  reason: "2026-12-25 重讀上游同步後的原文：SKILL.md 連到自己 references 的說明，不是引導執行外部內容。（reverse-engineer-marketing）"
-- hash: sha256:39d542419c15778f59945cc97dcac359094103a80180ec942e07a995dfcf76ec
+  reason: "2026-12-25 重讀上游同步後的原文：SKILL.md 連到自己 references 的說明，不是引導執行外部內容。（reverse-engineer-marketing） 2026-12-30 重審：上游只改到檔案其他段落，命中的原文與裁決不變。"
+- hash: sha256:524dec586ffc513c9347356157e5fc43224989df683fba9a600d268c6f4f30fa
   rule_id: AE1
   file: SKILL.md
-  reason: "2026-12-25 重讀上游同步後的原文：SKILL.md 連到自己 references 的說明，不是引導執行外部內容。（reverse-engineer-marketing）"
-- hash: sha256:f720665ef3f44921eaa09d9ea7740f6a67311f841acbec194dcea5749a5aad8a
+  reason: "2026-12-25 重讀上游同步後的原文：SKILL.md 連到自己 references 的說明，不是引導執行外部內容。（reverse-engineer-marketing） 2026-12-30 重審：上游只改到檔案其他段落，命中的原文與裁決不變。"
+- hash: sha256:bd8168e3525eda0dd173bfedc3c4dc8f1d08e760730e695935f3b6b9c1b65dab
   rule_id: AE1
   file: SKILL.md
-  reason: "2026-12-25 重讀上游同步後的原文：SKILL.md 連到自己 references 的說明，不是引導執行外部內容。（reverse-engineer-marketing）"
-- hash: sha256:7bd43e82e16bf874225fa5458d9cb594c13c233a6dfd69da9ee8758f32f713e3
+  reason: "2026-12-25 重讀上游同步後的原文：SKILL.md 連到自己 references 的說明，不是引導執行外部內容。（reverse-engineer-marketing） 2026-12-30 重審：上游只改到檔案其他段落，命中的原文與裁決不變。"
+- hash: sha256:512631f7f43c49d08702f261d94c41ba3596b3fb59d51abbda021e2aac66b3db
   rule_id: AE1
   file: SKILL.md
-  reason: "2026-12-25 重讀上游同步後的原文：SKILL.md 連到自己 references 的說明，不是引導執行外部內容。（reverse-engineer-marketing）"
-- hash: sha256:794d95ca5c36954f4a9ae07bcaeb9f8e0eee82f6beb77a221e65375cc5a63998
+  reason: "2026-12-25 重讀上游同步後的原文：SKILL.md 連到自己 references 的說明，不是引導執行外部內容。（reverse-engineer-marketing） 2026-12-30 重審：上游只改到檔案其他段落，命中的原文與裁決不變。"
+- hash: sha256:84774a541f3ac3242123114b74bbce7fc95faea3444b592d82b4389cad9d7bed
   rule_id: AE1
   file: SKILL.md
-  reason: "2026-12-25 重讀上游同步後的原文：SKILL.md 連到自己 references 的說明，不是引導執行外部內容。（reverse-engineer-marketing）"
-- hash: sha256:ab8fec46af9b1c0fae36addaa5a703ce5876d627d5632d389e027194cc94152e
+  reason: "2026-12-25 重讀上游同步後的原文：SKILL.md 連到自己 references 的說明，不是引導執行外部內容。（reverse-engineer-marketing） 2026-12-30 重審：上游只改到檔案其他段落，命中的原文與裁決不變。"
+- hash: sha256:d0474c53874914ad07aab74c44952ef5c6f2a7e16c604b6c98a810b83a500a74
   rule_id: AE1
   file: SKILL.md
-  reason: "2026-12-25 重讀上游同步後的原文：SKILL.md 連到自己 references 的說明，不是引導執行外部內容。（reverse-engineer-marketing）"
-- hash: sha256:b0eb5439b8835be1328f976515f0906ef5e19c04d7aa9424209a767c9284e132
+  reason: "2026-12-25 重讀上游同步後的原文：SKILL.md 連到自己 references 的說明，不是引導執行外部內容。（reverse-engineer-marketing） 2026-12-30 重審：上游只改到檔案其他段落，命中的原文與裁決不變。"
+- hash: sha256:9134d29f5a36a32702006e93deb7b4e9bfd4798dd4c441a88cfdfb397a765016
   rule_id: AE1
   file: SKILL.md
-  reason: "2026-12-25 重讀上游同步後的原文：SKILL.md 連到自己 references 的說明，不是引導執行外部內容。（reverse-engineer-marketing）"
-- hash: sha256:f5c6c7e5eb96449188cd33d633bd69bf9a808c9d3ec996c0c5dc5badf5a6d489
+  reason: "2026-12-25 重讀上游同步後的原文：SKILL.md 連到自己 references 的說明，不是引導執行外部內容。（reverse-engineer-marketing） 2026-12-30 重審：上游只改到檔案其他段落，命中的原文與裁決不變。"
+- hash: sha256:0869903fd0580ec15562b0f43f2c40c2353421dfd05bcab3fbe85c53cfaa361f
   rule_id: AE1
   file: SKILL.md
-  reason: "2026-12-25 重讀上游同步後的原文：SKILL.md 連到自己 references 的說明，不是引導執行外部內容。（reverse-engineer-marketing）"
-- hash: sha256:e6566f36f2f29e10f1e66bac1130cfb1c166f92bb4e08198f09c2987e1af6345
+  reason: "2026-12-25 重讀上游同步後的原文：SKILL.md 連到自己 references 的說明，不是引導執行外部內容。（reverse-engineer-marketing） 2026-12-30 重審：上游只改到檔案其他段落，命中的原文與裁決不變。"
+- hash: sha256:cdd26c9f9cb85fc83860143d643da7b4dcad48d008f29775a8f836f01d33f2f3
   rule_id: AE1
   file: SKILL.md
-  reason: "2026-12-25 重讀上游同步後的原文：SKILL.md 連到自己 references 的說明，不是引導執行外部內容。（reverse-engineer-marketing）"
-- hash: sha256:cb82f91a03c60c6bec10e396e8c409b4877018a06d6b8c0f34028ac4532e895f
+  reason: "2026-12-25 重讀上游同步後的原文：SKILL.md 連到自己 references 的說明，不是引導執行外部內容。（reverse-engineer-marketing） 2026-12-30 重審：上游只改到檔案其他段落，命中的原文與裁決不變。"
+- hash: sha256:8af07b76efc4e5b3fbb065fe2f59b941bbfe0ee7568d37b79b1f5676c8803045
   rule_id: AE1
   file: SKILL.md
-  reason: "2026-12-25 重讀上游同步後的原文：SKILL.md 連到自己 references 的說明，不是引導執行外部內容。（reverse-engineer-marketing）"
-- hash: sha256:46a892e4a564013e9fa1e6ac77d213d991d97f65e623419fe2b77a946cc35849
+  reason: "2026-12-25 重讀上游同步後的原文：SKILL.md 連到自己 references 的說明，不是引導執行外部內容。（reverse-engineer-marketing） 2026-12-30 重審：上游只改到檔案其他段落，命中的原文與裁決不變。"
+- hash: sha256:756b8eb042c590072233f3f2def2c902e788ccd8953feefec9d704bec43c8d36
   rule_id: EA2
   file: SKILL.md
-  reason: "2026-12-25 重讀上游同步後的原文：給使用者的行銷流程建議，由人執行，沒有授權 agent 自動寄送或花費。（revops）"
+  reason: "2026-12-25 重讀上游同步後的原文：給使用者的行銷流程建議，由人執行，沒有授權 agent 自動寄送或花費。（revops） 2026-12-30 重審：上游只改到檔案其他段落，命中的原文與裁決不變。"
 - hash: sha256:83f7526a16c883568228bffc74a318b3e6c11bdaa1c923444dc2c5d4c1f602a1
   rule_id: RP1
   file: references/technical-seo.md
@@ -600,3 +600,7 @@ fingerprints:
   rule_id: E1
   file: scripts/teardown.mjs
   reason: "2026-11-10 重審上游 7c18794：teardown.mjs 的 GET 查詢目標逐一核對：filings 的 data.sec.gov（SEC EDGAR）、fdic 的 api.fdic.gov（FDIC）、jobs 的 api.ashbyhq.com（與 Greenhouse、Lever 的公開職缺 API）、adoption 的 api.github.com（repo 資訊與 stargazers）與 api.npmjs.org（公開下載統計）。全是公開唯讀 API、主機硬編碼；唯一的憑證是使用者自設的 GITHUB_TOKEN 或 GH_TOKEN，只隨請求送往 api.github.com，不讀取或外傳本機資料。SEC 與 FDIC 兩筆為舊判定，其餘為新增指令。 2026-12-25 重審：上游只改到檔案其他段落，命中的原文與裁決不變。"
+- hash: sha256:0e9481a4da5227efa921ef49cb0aa4fca5d8b28177b41c517edc13be7f98d078
+  rule_id: EA2
+  file: evals/evals.json
+  reason: "2026-12-30 審閱：評測題目的情境寫『修訂條款沒有核准紀錄』，題目要求只做唯讀的交接判斷，不是叫 agent 免核准行動。（revops）"
